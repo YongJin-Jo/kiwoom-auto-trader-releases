@@ -1485,7 +1485,7 @@
           <p>이메일 주소를 남겨주시면 확인 후 결제 없이 <strong>7일 무료 체험 사용권(KIWOOM-...)</strong>을 보내드립니다.</p>
         </div>
         <ul class="license-guide-list">
-          <li>1. 받을 이메일 주소와 성함(또는 닉네임)을 입력하고 요청 버튼을 누르세요.</li>
+          <li>1. 사용권 번호를 받으실 이메일 주소만 입력하고 요청 버튼을 누르세요.</li>
           <li>2. 이미 프로그램을 설치하셨다면 1단계 화면의 <strong>고유번호 복사</strong> 값(WIN-...)을 함께 적어주시면 내 PC 전용 체험 키로 바로 발급해 드립니다.</li>
           <li>3. 발급된 7일 체험 번호를 1단계 화면에 붙여넣고, 먼저 모의투자 계좌에서 모든 기능을 부담 없이 테스트해 보세요.</li>
         </ul>
@@ -1496,23 +1496,7 @@
             <div class="form-field">
               <label for="req-email">라이선스 키 받을 이메일 주소 (필수)</label>
               <input id="req-email" name="email" type="email" required autocomplete="email" placeholder="예: hong@naver.com" />
-              <p class="form-hint">발급된 사용권 번호(KIWOOM-...)를 이 이메일로 보내드립니다.</p>
-            </div>
-
-            <div class="form-field">
-              <label for="req-name">성함 또는 닉네임 (필수)</label>
-              <input id="req-name" name="name" type="text" required autocomplete="name" placeholder="예: 홍길동" />
-            </div>
-
-            <div class="form-field">
-              <label for="req-plan">신청 구분</label>
-              <select id="req-plan" name="plan">
-                <option value="무료 체험 (7일)" selected>무료 체험 (7일 · 무료)</option>
-                <!-- 유료 이용권 공개 시 주석 해제
-                <option value="1개월 사용권">1개월 사용권</option>
-                <option value="1년 사용권">1년 사용권</option>
-                -->
-              </select>
+              <p class="form-hint">발급된 7일 무료 체험 번호(KIWOOM-...)를 이 이메일로 보내드립니다.</p>
             </div>
 
             <div class="form-field">
@@ -1824,30 +1808,11 @@
     (function () {
       const form = document.getElementById("license-request-form");
       const emailInput = document.getElementById("req-email");
-      const nameInput = document.getElementById("req-name");
-      const planSelect = document.getElementById("req-plan");
       const machineInput = document.getElementById("req-machine");
       const submitBtn = document.getElementById("req-submit-btn");
       const copyBtn = document.getElementById("req-copy-btn");
       const statusBox = document.getElementById("req-status");
       if (!form || !submitBtn || !statusBox) return;
-
-      // 요금제 카드 버튼 클릭 시 희망 사용 기간 자동 선택 후 신청 폼으로 이동
-      document.querySelectorAll(".js-select-plan").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          const plan = btn.getAttribute("data-plan");
-          if (plan && planSelect) {
-            planSelect.value = plan;
-          }
-          const section = document.getElementById("license-request");
-          if (section) {
-            section.scrollIntoView({ behavior: "smooth" });
-          }
-          if (emailInput) {
-            setTimeout(function () { emailInput.focus(); }, 300);
-          }
-        });
-      });
 
       function showStatus(kind, msg) {
         statusBox.className = "form-status " + (kind === "ok" ? "is-success" : "is-error");
@@ -1856,14 +1821,11 @@
 
       function buildPlainSummary() {
         const email = emailInput.value.trim();
-        const name = nameInput.value.trim();
-        const plan = planSelect.value;
         const machine = machineInput.value.trim() || "(설치 전 미입력)";
         return [
-          "[키움 자동매매 라이선스 키 요청]",
+          "[키움 자동매매 7일 무료 체험 키 요청]",
+          "- 신청 구분: 무료 체험 (7일)",
           "- 받을 이메일: " + email,
-          "- 성함/닉네임: " + name,
-          "- 희망 기간: " + plan,
           "- PC 고유번호: " + machine
         ].join("\n");
       }
@@ -1886,18 +1848,11 @@
       form.addEventListener("submit", function (e) {
         e.preventDefault();
         const email = emailInput.value.trim();
-        const name = nameInput.value.trim();
-        const plan = planSelect.value;
         const machine = machineInput.value.trim() || "(설치 전 미입력)";
 
         if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
           showStatus("err", "라이선스 키를 받으실 올바른 이메일 주소를 입력해 주세요.");
           emailInput.focus();
-          return;
-        }
-        if (!name) {
-          showStatus("err", "성함 또는 닉네임을 입력해 주세요.");
-          nameInput.focus();
           return;
         }
 
@@ -1912,12 +1867,11 @@
             "Accept": "application/json"
           },
           body: JSON.stringify({
-            _subject: "[키움 자동매매] 라이선스 키 요청 - " + name + " (" + plan + ")",
+            _subject: "[키움 자동매매] 7일 무료 체험 키 요청 - " + email,
             _replyto: email,
             _template: "table",
+            신청_구분: "무료 체험 (7일)",
             받을_이메일: email,
-            성함_닉네임: name,
-            희망_기간: plan,
             PC_고유번호: machine
           })
         })
@@ -1928,12 +1882,12 @@
           .then(function () {
             showStatus(
               "ok",
-              "요청이 정상 접수되었습니다! 확인 후 입력하신 이메일(" + email + ")로 사용권 번호(KIWOOM-...)를 보내드리겠습니다."
+              "요청이 정상 접수되었습니다! 확인 후 입력하신 이메일(" + email + ")로 7일 무료 체험 번호(KIWOOM-...)를 보내드리겠습니다."
             );
             form.reset();
           })
           .catch(function () {
-            const subject = encodeURIComponent("[키움 자동매매] 라이선스 키 요청 - " + name);
+            const subject = encodeURIComponent("[키움 자동매매] 7일 무료 체험 키 요청 - " + email);
             const body = encodeURIComponent(buildPlainSummary());
             showStatus(
               "err",
