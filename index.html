@@ -38,10 +38,10 @@
       "name": "키움 자동매매 프로그램",
       "operatingSystem": "Windows 10, Windows 11, macOS",
       "applicationCategory": "FinanceApplication",
-      "softwareVersion": "0.1.11",
+      "softwareVersion": "0.1.14",
       "inLanguage": "ko",
       "url": "https://yongjin-jo.github.io/kiwoom-auto-trader-releases/",
-      "downloadUrl": "https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.11/KiwoomAutoTrader-Setup-v0.1.11.exe",
+      "downloadUrl": "https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.14/KiwoomAutoTrader-Setup-v0.1.14.exe",
       "screenshot": "https://yongjin-jo.github.io/kiwoom-auto-trader-releases/assets/main-dashboard.png",
       "description": "키움증권 계좌에 간편 키로 바로 연결해 예약 매수, 익절·손절, 텔레그램 알림까지 자동으로 관리하는 Windows · macOS 데스크톱 자동매매 프로그램."
     }
@@ -246,6 +246,25 @@
 
     .btn-primary:hover {
       background: var(--navy-hover);
+    }
+
+    .btn-mac {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #1f2937;
+      color: #ffffff;
+      border: 1px solid #1f2937;
+      border-radius: 8px;
+      padding: 13px 22px;
+      font-size: 16px;
+      font-weight: 600;
+      transition: background-color 140ms ease;
+    }
+
+    .btn-mac:hover {
+      background: #111827;
     }
 
     .btn-secondary {
@@ -697,6 +716,10 @@
       padding: 18px 22px;
     }
 
+    .notice-box + .notice-box {
+      margin-top: 14px;
+    }
+
     .notice-box summary {
       font-weight: 700;
       font-size: 16px;
@@ -943,6 +966,10 @@
         height: 60px;
       }
 
+      .nav-actions .btn-pdf-nav {
+        display: none;
+      }
+
       .hero {
         padding: 40px 0 48px;
       }
@@ -1173,8 +1200,9 @@
         <a href="#disclaimer">면책 고지</a>
       </nav>
       <div class="nav-actions">
-        <a class="btn-secondary btn-sm" href="assets/manual.pdf" download="키움_자동매매_사용설명서.pdf">설명서 PDF 다운로드</a>
-        <a class="btn-primary btn-sm js-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.11/KiwoomAutoTrader-Setup-v0.1.11.exe">설치 파일 받기</a>
+        <a class="btn-secondary btn-sm btn-pdf-nav" href="assets/manual.pdf" download="키움_자동매매_사용설명서.pdf">설명서 PDF</a>
+        <a class="btn-primary btn-sm js-win-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.14/KiwoomAutoTrader-Setup-v0.1.14.exe">Windows 받기</a>
+        <a class="btn-mac btn-sm js-mac-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.14/kiwoom-auto-trader-macos-arm64.zip">macOS 받기</a>
       </div>
     </div>
   </header>
@@ -1186,7 +1214,7 @@
           <div class="hero-meta">
             <span>Windows 10 / 11 · macOS 지원</span>
             <span>|</span>
-            <span class="js-version-text">최신 버전 v0.1.11</span>
+            <span class="js-version-text">최신 버전 v0.1.14</span>
           </div>
           <h1>키움증권 계좌에 바로 연결하는 Windows · macOS 자동매매</h1>
           <p class="hero-lead">
@@ -1194,8 +1222,11 @@
             한글로 종목을 골라 목표가 예약 매수, 자동 익절·손절, 휴대폰 텔레그램 알림까지 한 화면에서 관리하세요.
           </p>
           <div class="hero-cta">
-            <a class="btn-primary js-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.11/KiwoomAutoTrader-Setup-v0.1.11.exe">
-              <span class="js-download-label">최신 설치 파일 다운로드 (v0.1.11)</span>
+            <a class="btn-primary js-win-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.14/KiwoomAutoTrader-Setup-v0.1.14.exe">
+              <span class="js-win-download-label">Windows 다운로드 (v0.1.14)</span>
+            </a>
+            <a class="btn-mac js-mac-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.14/kiwoom-auto-trader-macos-arm64.zip">
+              <span class="js-mac-download-label">macOS 다운로드 (v0.1.14)</span>
             </a>
             <a class="btn-secondary" href="assets/manual.pdf" download="키움_자동매매_사용설명서.pdf">
               설명서 PDF 다운로드
@@ -1207,9 +1238,10 @@
             </a>
           </div>
           <p class="release-meta">
-            Windows 설치 파일: <strong class="js-asset-name">KiwoomAutoTrader-Setup-v0.1.11.exe</strong>
-            (<span class="js-asset-size">약 6.7 MB</span>)<span class="js-release-date"></span><br />
-            macOS (Apple Silicon / Intel) 지원 — 키움 간편 키 방식으로 맥에서도 별도 보안 프로그램 없이 실행됩니다.
+            Windows: <strong class="js-win-asset-name">KiwoomAutoTrader-Setup-v0.1.14.exe</strong>
+            (<span class="js-win-asset-size">6.8 MB</span>)<br />
+            macOS (Apple Silicon): <strong class="js-mac-asset-name">kiwoom-auto-trader-macos-arm64.zip</strong>
+            (<span class="js-mac-asset-size">5.1 MB</span>)<span class="js-release-date"> · 배포일 2026-12-16</span>
           </p>
         </div>
 
@@ -1360,7 +1392,7 @@
           <li class="step-item">
             <span class="step-num">1단계</span>
             <h3>설치 파일 실행</h3>
-            <p>위 버튼에서 받은 설치 파일(.exe)을 실행해 다음만 누르면 바탕화면에 아이콘이 생성됩니다.</p>
+            <p>Windows는 설치 파일(.exe)을 실행해 설치하고, macOS는 압축 파일(.zip)을 풀어 앱을 실행합니다.</p>
           </li>
           <li class="step-item">
             <span class="step-num">2단계</span>
@@ -1387,6 +1419,18 @@
               <li>화면 맨 아래 검색창(돋보기)에 <strong>스마트 앱 컨트롤</strong>을 입력하고 설정 창을 엽니다.</li>
               <li>설정을 <strong>[끔]</strong>으로 변경합니다. (기본 백신인 Windows Defender 실시간 보호는 그대로 유지됩니다.)</li>
               <li>바탕화면의 「키움 자동매매」 아이콘을 다시 더블클릭하면 정상 실행됩니다.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="notice-box">
+          <summary>macOS에서 "확인되지 않은 개발자" 또는 보안 경고가 뜰 때</summary>
+          <div class="notice-body">
+            개인 제작 앱에 Apple 공증 서명이 없어 macOS Gatekeeper가 처음 실행을 막는 현상입니다.
+            <ol>
+              <li>다운로드한 <strong>.zip</strong> 파일의 압축을 풀고 앱을 <strong>응용 프로그램(Applications)</strong> 폴더로 옮깁니다.</li>
+              <li>앱 아이콘을 <strong>우클릭(Control + 클릭) → 열기</strong>를 누릅니다.</li>
+              <li>그래도 차단되면 <strong>시스템 설정 → 개인정보 보호 및 보안</strong> 아래쪽의 <strong>[확인 없이 열기]</strong>를 클릭해 실행합니다.</li>
             </ol>
           </div>
         </details>
@@ -1523,8 +1567,11 @@
         </div>
         <div class="download-band-actions">
           <div class="hero-cta" style="margin-bottom: 0;">
-            <a class="btn-white js-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.11/KiwoomAutoTrader-Setup-v0.1.11.exe">
-              <span class="js-download-label">최신 설치 파일 다운로드 (v0.1.11)</span>
+            <a class="btn-white js-win-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.14/KiwoomAutoTrader-Setup-v0.1.14.exe">
+              <span class="js-win-download-label">Windows 다운로드 (v0.1.14)</span>
+            </a>
+            <a class="btn-white js-mac-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.14/kiwoom-auto-trader-macos-arm64.zip">
+              <span class="js-mac-download-label">macOS 다운로드 (v0.1.14)</span>
             </a>
             <a class="btn-outline-white" href="assets/manual.pdf" download="키움_자동매매_사용설명서.pdf">
               설명서 PDF 다운로드
@@ -1759,7 +1806,7 @@
       });
     })();
 
-    // GitHub Releases 최신 버전 자동 조회 (항상 최신 Setup.exe로 다운로드 버튼 자동 갱신)
+    // GitHub Releases 최신 버전 자동 조회 (Windows·macOS 다운로드 버튼 자동 갱신)
     (function () {
       fetch("https://api.github.com/repos/YongJin-Jo/kiwoom-auto-trader-releases/releases/latest")
         .then(function (res) {
@@ -1769,29 +1816,57 @@
         .then(function (rel) {
           const tag = rel.tag_name || "";
           const assets = Array.isArray(rel.assets) ? rel.assets : [];
-          const setup = assets.find(function (a) {
+          if (!tag) return;
+
+          const winAsset = assets.find(function (a) {
             return typeof a.name === "string" && /^KiwoomAutoTrader-Setup-.*\.exe$/i.test(a.name);
           });
-          if (!tag || !setup || !setup.browser_download_url) return;
+          const macAsset = assets.find(function (a) {
+            return typeof a.name === "string" && /macos.*\.(dmg|zip)$/i.test(a.name);
+          });
 
-          document.querySelectorAll(".js-download-link").forEach(function (el) {
-            el.href = setup.browser_download_url;
-          });
-          document.querySelectorAll(".js-download-label").forEach(function (el) {
-            el.textContent = "최신 설치 파일 다운로드 (" + tag + ")";
-          });
-          document.querySelectorAll(".js-version-text").forEach(function (el) {
-            el.textContent = "최신 버전 " + tag;
-          });
-          document.querySelectorAll(".js-asset-name").forEach(function (el) {
-            el.textContent = setup.name;
-          });
-          if (typeof setup.size === "number" && setup.size > 0) {
-            const mb = (setup.size / (1024 * 1024)).toFixed(1);
-            document.querySelectorAll(".js-asset-size").forEach(function (el) {
-              el.textContent = mb + " MB";
+          if (winAsset || macAsset) {
+            document.querySelectorAll(".js-version-text").forEach(function (el) {
+              el.textContent = "최신 버전 " + tag;
             });
           }
+
+          if (winAsset && winAsset.browser_download_url) {
+            document.querySelectorAll(".js-win-download-link").forEach(function (el) {
+              el.href = winAsset.browser_download_url;
+            });
+            document.querySelectorAll(".js-win-download-label").forEach(function (el) {
+              el.textContent = "Windows 다운로드 (" + tag + ")";
+            });
+            document.querySelectorAll(".js-win-asset-name").forEach(function (el) {
+              el.textContent = winAsset.name;
+            });
+            if (typeof winAsset.size === "number" && winAsset.size > 0) {
+              const mb = (winAsset.size / (1024 * 1024)).toFixed(1);
+              document.querySelectorAll(".js-win-asset-size").forEach(function (el) {
+                el.textContent = mb + " MB";
+              });
+            }
+          }
+
+          if (macAsset && macAsset.browser_download_url) {
+            document.querySelectorAll(".js-mac-download-link").forEach(function (el) {
+              el.href = macAsset.browser_download_url;
+            });
+            document.querySelectorAll(".js-mac-download-label").forEach(function (el) {
+              el.textContent = "macOS 다운로드 (" + tag + ")";
+            });
+            document.querySelectorAll(".js-mac-asset-name").forEach(function (el) {
+              el.textContent = macAsset.name;
+            });
+            if (typeof macAsset.size === "number" && macAsset.size > 0) {
+              const mb = (macAsset.size / (1024 * 1024)).toFixed(1);
+              document.querySelectorAll(".js-mac-asset-size").forEach(function (el) {
+                el.textContent = mb + " MB";
+              });
+            }
+          }
+
           if (rel.published_at) {
             const d = rel.published_at.slice(0, 10);
             document.querySelectorAll(".js-release-date").forEach(function (el) {
@@ -1800,7 +1875,7 @@
           }
         })
         .catch(function () {
-          // 오프라인 또는 API 제한 시 HTML에 내장된 v0.1.11 기본 링크 유지
+          // 오프라인 또는 API 제한 시 HTML에 내장된 v0.1.14 기본 링크 유지
         });
     })();
 
