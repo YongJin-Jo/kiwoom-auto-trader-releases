@@ -8,6 +8,9 @@
   <meta name="keywords" content="키움 자동매매, 키움증권 자동매매, 주식 자동매매 프로그램, 키움 REST API, 예약 매수, 텔레그램 주식 알림, Windows 자동매매" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://yongjin-jo.github.io/kiwoom-auto-trader-releases/" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="assets/app-icon.png" />
 
   <!-- Open Graph 메타 태그 -->
   <meta property="og:type" content="website" />
@@ -182,6 +185,15 @@
       font-size: 18px;
       letter-spacing: -0.02em;
       color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      object-fit: cover;
+      display: block;
       flex-shrink: 0;
     }
 
@@ -956,7 +968,7 @@
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="#">
-        <span class="brand-mark" aria-hidden="true">K</span>
+        <img class="brand-icon" src="assets/app-icon.png" alt="키움 자동매매 아이콘" width="32" height="32" />
         <span>키움 자동매매</span>
       </a>
       <nav class="nav-links" aria-label="주요 메뉴">
