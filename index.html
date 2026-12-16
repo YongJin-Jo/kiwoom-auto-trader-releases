@@ -292,6 +292,30 @@
       font-size: 14px;
     }
 
+    .icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .icon-sm {
+      width: 15px;
+      height: 15px;
+    }
+
+    .icon-navy {
+      color: var(--navy);
+    }
+
+    .summary-inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      vertical-align: middle;
+    }
+
     .inline-link {
       display: inline-flex;
       align-items: center;
@@ -324,7 +348,7 @@
 
     /* 히어로 섹션 */
     .hero {
-      padding: 64px 0 72px;
+      padding: 48px 0 56px;
       border-bottom: 1px solid var(--line);
     }
 
@@ -419,6 +443,9 @@
     }
 
     .zoom-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       font-size: 12.5px;
       font-weight: 600;
       color: var(--navy);
@@ -438,7 +465,7 @@
 
     /* 공통 섹션 */
     .section {
-      padding: 76px 0;
+      padding: 56px 0;
       border-bottom: 1px solid var(--line);
     }
 
@@ -448,7 +475,7 @@
 
     .section-head {
       max-width: 66ch;
-      margin-bottom: 36px;
+      margin-bottom: 28px;
     }
 
     .section-head h2 {
@@ -613,6 +640,21 @@
       font-size: 18px;
       font-weight: 700;
       color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .safety-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: #eaf1fb;
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     .safety-item p {
@@ -772,7 +814,7 @@
 
     /* 하단 다운로드 & 면책 고지 */
     .download-band {
-      padding: 64px 0;
+      padding: 48px 0;
       background: var(--navy);
       color: #ffffff;
     }
@@ -809,6 +851,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 8px;
       background: #ffffff;
       color: var(--navy);
       border: 1px solid #ffffff;
@@ -826,6 +869,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 8px;
       background: transparent;
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.55);
@@ -847,6 +891,9 @@
     }
 
     .disclaimer-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-weight: 700;
       color: var(--signal-red);
       margin: 0 0 8px;
@@ -980,6 +1027,23 @@
 
       .proof-card img {
         height: 220px;
+      }
+
+      /* 모바일에서 액션 버튼 가로 꽉 채우기 */
+      .hero-cta,
+      .download-band-actions,
+      .form-actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-cta a,
+      .hero-cta button,
+      .form-actions button,
+      .form-actions a,
+      .pricing-card button {
+        width: 100%;
       }
     }
 
@@ -1119,11 +1183,13 @@
       margin-bottom: 6px;
     }
 
+    /* iOS Safari 입력 포커스 자동 줌인 방지 (최소 16px) */
     .form-field input,
-    .form-field select {
+    .form-field select,
+    .form-field textarea {
       width: 100%;
       font: inherit;
-      font-size: 15.5px;
+      font-size: 16px;
       padding: 11px 13px;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
@@ -1200,9 +1266,18 @@
         <a href="#disclaimer">면책 고지</a>
       </nav>
       <div class="nav-actions">
-        <a class="btn-secondary btn-sm btn-pdf-nav" href="assets/manual.pdf" download="키움_자동매매_사용설명서.pdf">설명서 PDF</a>
-        <a class="btn-primary btn-sm js-win-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.14/KiwoomAutoTrader-Setup-v0.1.14.exe">Windows 받기</a>
-        <a class="btn-mac btn-sm js-mac-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.14/kiwoom-auto-trader-macos-arm64.zip">macOS 받기</a>
+        <a class="btn-secondary btn-sm btn-pdf-nav" href="assets/manual.pdf" download="키움_자동매매_사용설명서.pdf">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+          <span>설명서 PDF</span>
+        </a>
+        <a class="btn-primary btn-sm js-win-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.14/KiwoomAutoTrader-Setup-v0.1.14.exe">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3V5.5zm8.5-1.2L21 3v8.5h-9.5V4.3zM3 12.5h7.5v7.1L3 18.5v-6zm8.5 0H21V21l-9.5-1.3v-7.2z"/></svg>
+          <span>Windows 받기</span>
+        </a>
+        <a class="btn-mac btn-sm js-mac-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.14/kiwoom-auto-trader-macos-arm64.zip">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.85-1.01 2.96 1.08.08 2.16-.54 2.83-1.34z"/></svg>
+          <span>macOS 받기</span>
+        </a>
       </div>
     </div>
   </header>
@@ -1218,30 +1293,30 @@
           </div>
           <h1>키움증권 계좌에 바로 연결하는 Windows · macOS 자동매매</h1>
           <p class="hero-lead">
-            복잡한 보안 프로그램이나 별도 설정 없이 키움 간편 키로 1초 만에 연결됩니다.
-            한글로 종목을 골라 목표가 예약 매수, 자동 익절·손절, 휴대폰 텔레그램 알림까지 한 화면에서 관리하세요.
+            키움 간편 키로 1초 만에 연결하고, 목표가 예약 매수·자동 익절·손절·텔레그램 알림까지 한 화면에서 관리하세요.
           </p>
           <div class="hero-cta">
             <a class="btn-primary js-win-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.14/KiwoomAutoTrader-Setup-v0.1.14.exe">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3V5.5zm8.5-1.2L21 3v8.5h-9.5V4.3zM3 12.5h7.5v7.1L3 18.5v-6zm8.5 0H21V21l-9.5-1.3v-7.2z"/></svg>
               <span class="js-win-download-label">Windows 다운로드 (v0.1.14)</span>
             </a>
             <a class="btn-mac js-mac-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.14/kiwoom-auto-trader-macos-arm64.zip">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.85-1.01 2.96 1.08.08 2.16-.54 2.83-1.34z"/></svg>
               <span class="js-mac-download-label">macOS 다운로드 (v0.1.14)</span>
             </a>
             <a class="btn-secondary" href="assets/manual.pdf" download="키움_자동매매_사용설명서.pdf">
-              설명서 PDF 다운로드
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+              <span>설명서 PDF 다운로드</span>
             </a>
           </div>
           <div class="hero-sublinks">
             <a class="inline-link" href="assets/manual.pdf" target="_blank" rel="noopener">
-              그림 사용 설명서 새 탭에서 미리보기 ↗
+              <span>그림 사용 설명서 새 탭에서 미리보기</span>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             </a>
           </div>
           <p class="release-meta">
-            Windows: <strong class="js-win-asset-name">KiwoomAutoTrader-Setup-v0.1.14.exe</strong>
-            (<span class="js-win-asset-size">6.8 MB</span>)<br />
-            macOS (Apple Silicon): <strong class="js-mac-asset-name">kiwoom-auto-trader-macos-arm64.zip</strong>
-            (<span class="js-mac-asset-size">5.1 MB</span>)<span class="js-release-date"> · 배포일 2026-12-16</span>
+            Windows (<span class="js-win-asset-size">6.8 MB</span>) · macOS Apple Silicon (<span class="js-mac-asset-size">5.1 MB</span>)<span class="js-release-date"> · 2026-12-16</span>
           </p>
         </div>
 
@@ -1254,8 +1329,11 @@
             role="button"
           />
           <figcaption class="hero-caption">
-            <span>실제 Windows 11 실행 화면 — 상단 파랑(모의투자) / 주황(실전투자) 색상으로 계좌를 바로 구분합니다.</span>
-            <span class="zoom-hint">클릭하여 확대</span>
+            <span>실제 실행 화면 · 모의(파랑) / 실전(주황) 계좌 구분</span>
+            <span class="zoom-hint">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              <span>확대</span>
+            </span>
           </figcaption>
         </figure>
       </div>
@@ -1264,8 +1342,8 @@
     <section id="screens" class="section section-tint">
       <div class="wrap">
         <div class="section-head">
-          <h2>어려운 개발 용어 없이, 화면만 보고 바로 씁니다</h2>
-          <p>실제 실행 화면에 번호 가이드를 담았습니다. 각 화면 이미지를 클릭하면 크게 확대해 자세히 볼 수 있습니다.</p>
+          <h2>어려운 설정 없이 화면만 보고 바로 씁니다</h2>
+          <p>각 화면 이미지를 클릭하면 크게 볼 수 있습니다.</p>
         </div>
 
         <div class="screen-tabs" role="tablist" aria-label="실제 화면 보기">
@@ -1288,19 +1366,22 @@
               role="button"
             />
             <div class="stage-zoom-bar">
-              <span id="stage-caption">번호 가이드를 따라 붙여넣기만 하면 계좌가 바로 연결됩니다.</span>
-              <span class="zoom-hint">이미지 클릭 시 확대</span>
+              <span id="stage-caption">번호 순서대로 입력하면 계좌가 바로 연결됩니다.</span>
+              <span class="zoom-hint">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                <span>확대</span>
+              </span>
             </div>
             <div class="stage-subgrid" id="stage-subgrid" hidden></div>
           </div>
 
           <div class="screen-copy">
-            <h3 id="stage-title">키움 간편 키 붙여넣기로 1초 만에 계좌 연결</h3>
-            <p id="stage-desc">복잡한 ActiveX나 별도 공동인증서 프로그램 없이 키움 Open API 앱 키·비밀 키·계좌번호만 입력하면 즉시 연결됩니다.</p>
+            <h3 id="stage-title">키움 간편 키로 1초 만에 계좌 연결</h3>
+            <p id="stage-desc">복잡한 보안 프로그램 없이 키움 앱 키·계좌번호만 입력하면 즉시 연결됩니다.</p>
             <ul class="screen-points" id="stage-points">
-              <li>모의투자·실전투자 계좌를 각각 따로 등록해 안전하게 분리</li>
-              <li>입력한 API 키는 내 Windows 계정 전용 DPAPI로 암호화 보관</li>
-              <li>연결 즉시 계좌 예수금과 보유 종목을 자동으로 불러옴</li>
+              <li>모의투자·실전투자 계좌를 각각 따로 등록</li>
+              <li>API 키는 내 PC에만 암호화 보관 (외부 전송 없음)</li>
+              <li>연결 즉시 예수금과 보유 종목 자동 조회</li>
             </ul>
           </div>
         </div>
@@ -1311,41 +1392,74 @@
       <div class="wrap">
         <div class="section-head">
           <h2>실수와 사고를 막는 기본 안전장치</h2>
-          <p>자동매매에서 가장 중요한 것은 수익보다 사고 예방입니다. 계좌와 자금을 지키는 안전 규칙을 기본으로 내장했습니다.</p>
+          <p>계좌와 자금을 지키는 안전 규칙을 기본으로 내장했습니다.</p>
         </div>
 
         <div class="safety-grid">
           <div class="safety-item">
-            <h3>미수(빚) 거래 원천 차단</h3>
-            <p>내 주문가능현금(예수금 100%) 범위 안에서만 정수 수량을 계산합니다. 종목당 예산보다 1주 가격이 비싸면 매수를 건너뛰고 이유를 안내합니다.</p>
+            <h3>
+              <span class="safety-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              </span>
+              <span>미수(빚) 거래 원천 차단</span>
+            </h3>
+            <p>주문가능현금(예수금 100%) 안에서만 매수하며, 예산보다 1주 가격이 비싸면 자동으로 건너뜁니다.</p>
           </div>
           <div class="safety-item">
-            <h3>하루 최대 손실 도달 시 자동 중단</h3>
-            <p>당일 실현손익과 평가손익 합계가 설정한 손실 한도(기본 -3%)에 닿으면 그날 신규 매수를 자동으로 멈춥니다.</p>
+            <h3>
+              <span class="safety-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </span>
+              <span>하루 최대 손실 도달 시 자동 중단</span>
+            </h3>
+            <p>당일 손실이 설정한 한도(기본 -3%)에 닿으면 그날 신규 매수를 자동으로 멈춥니다.</p>
           </div>
           <div class="safety-item">
-            <h3>수동 매도 따닥 방지 및 진행 상태 표시</h3>
-            <p>수동 매도나 계좌 새로고침 버튼을 누르면 서버 체결 응답이 올 때까지 버튼이 잠기며 진행 상태를 명확히 보여줍니다.</p>
+            <h3>
+              <span class="safety-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
+              <span>수동 매도 중복 클릭 방지</span>
+            </h3>
+            <p>매도·새로고침 처리 중에는 버튼이 잠겨 실수로 중복 주문되는 일을 막아줍니다.</p>
           </div>
           <div class="safety-item">
-            <h3>실전투자 전환 2차 확인 및 색상 구분</h3>
-            <p>모의투자는 파란 바, 실전투자는 주황 바로 구분되며 실전 계좌로 바꿀 때는 한 번 더 확인 배너가 뜹니다.</p>
+            <h3>
+              <span class="safety-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+              </span>
+              <span>실전투자 2차 확인 · 색상 구분</span>
+            </h3>
+            <p>모의(파랑)와 실전(주황)을 색상으로 구분하고, 실전 전환 시 한 번 더 확인합니다.</p>
           </div>
           <div class="safety-item">
-            <h3>장중 절전 방지 및 보유 중 실수 종료 차단</h3>
-            <p>자동매매 가동 중에는 PC 절전 모드를 자동으로 막아주며, 보유 종목이 있을 때 실수로 창을 닫아도 경고 배너가 먼저 뜹니다.</p>
+            <h3>
+              <span class="safety-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              </span>
+              <span>장중 절전 방지 · 실수 종료 차단</span>
+            </h3>
+            <p>자동매매 중 PC 절전을 막아주며, 보유 종목이 있을 때 창을 닫으면 경고 배너가 먼저 뜹니다.</p>
           </div>
           <div class="safety-item">
-            <h3>키움 API 키 Windows DPAPI 암호화 보관</h3>
-            <p>입력한 키움 앱 키·비밀 키와 텔레그램 토큰은 외부 서버에 전송되지 않으며, 내 Windows 계정 전용 암호화로 안전하게 저장됩니다.</p>
+            <h3>
+              <span class="safety-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+              </span>
+              <span>API 키 내 PC 암호화 보관</span>
+            </h3>
+            <p>키움 API 키와 텔레그램 토큰은 외부 서버에 전송되지 않고 내 PC에만 암호화 저장됩니다.</p>
           </div>
         </div>
 
         <div class="proof-grid">
           <figure class="proof-card">
             <div class="proof-card-head">
-              <h3>모의 ↔ 실전 계좌 전환 및 색상 구분</h3>
-              <span class="zoom-hint">클릭하여 확대</span>
+              <h3>모의 ↔ 실전 계좌 전환</h3>
+              <span class="zoom-hint">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                <span>확대</span>
+              </span>
             </div>
             <img
               class="js-zoomable"
@@ -1356,25 +1470,28 @@
               role="button"
             />
             <figcaption>
-              처음에는 가상 자금인 모의투자(파란 바)로 충분히 연습한 뒤, 준비가 되면 2차 확인을 거쳐 실전투자(주황 바)로 전환합니다.
+              모의투자(파랑)로 충분히 연습한 뒤 2차 확인을 거쳐 실전투자(주황)로 전환합니다.
             </figcaption>
           </figure>
 
           <figure class="proof-card">
             <div class="proof-card-head">
-              <h3>휴대폰 텔레그램 실시간 체결·알림</h3>
-              <span class="zoom-hint">클릭하여 확대</span>
+              <h3>휴대폰 텔레그램 실시간 알림</h3>
+              <span class="zoom-hint">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                <span>확대</span>
+              </span>
             </div>
             <img
               class="js-zoomable"
-              src="assets/telegram-phone.png"
-              alt="휴대폰 텔레그램으로 수신된 종목 포착, 매수 체결, 익절·손절 수익률 실시간 알림 화면"
+              src="assets/telegram-alert.png"
+              alt="휴대폰 텔레그램으로 수신된 연동 완료 및 매도 체결·손절 수익률 실시간 알림 화면"
               loading="lazy"
               tabindex="0"
               role="button"
             />
             <figcaption>
-              외출 중 PC 앞에 없어도 종목 포착·매수·매도 수익률과 미매수 사유까지 휴대폰 텔레그램으로 바로 확인할 수 있습니다.
+              외출 중에도 매수·매도 체결 수익률과 미매수 사유를 텔레그램으로 바로 받아봅니다.
             </figcaption>
           </figure>
         </div>
@@ -1392,65 +1509,75 @@
           <li class="step-item">
             <span class="step-num">1단계</span>
             <h3>설치 파일 실행</h3>
-            <p>Windows는 설치 파일(.exe)을 실행해 설치하고, macOS는 압축 파일(.zip)을 풀어 앱을 실행합니다.</p>
+            <p>Windows는 .exe 설치, macOS는 .zip 압축을 풀어 앱을 실행합니다.</p>
           </li>
           <li class="step-item">
             <span class="step-num">2단계</span>
-            <h3>사용권 인증 및 면책 동의</h3>
-            <p>발급받은 사용권 번호(KIWOOM-...)를 붙여넣고 투자 위험·면책 안내에 동의해 인증합니다.</p>
+            <h3>사용권 인증</h3>
+            <p>발급받은 사용권 번호를 입력하고 면책 안내에 동의합니다.</p>
           </li>
           <li class="step-item">
             <span class="step-num">3단계</span>
             <h3>키움 간편 키 연결</h3>
-            <p>키움 Open API 홈페이지에서 받은 앱 키·비밀 키·계좌번호를 붙여넣으면 1초 만에 연결됩니다.</p>
+            <p>키움 앱 키·비밀 키·계좌번호를 붙여넣으면 바로 연결됩니다.</p>
           </li>
           <li class="step-item">
             <span class="step-num">4단계</span>
             <h3>종목·예산 설정 후 시작</h3>
-            <p>종목과 예약 목표가, 익절·손절 기준을 정한 뒤 매일 아침 자동매매 시작 버튼을 누르면 됩니다.</p>
+            <p>목표가와 익절·손절을 정하고 자동매매 시작을 누르면 끝납니다.</p>
           </li>
         </ol>
 
-        <details class="notice-box" open>
-          <summary>Windows 11에서 "스마트 앱 컨트롤이 안전하지 않을 수 있는 앱을 차단했습니다" 창이 뜰 때</summary>
+        <details class="notice-box">
+          <summary>
+            <span class="summary-inner">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span>Windows 11에서 "스마트 앱 컨트롤" 차단 창이 뜰 때</span>
+            </span>
+          </summary>
           <div class="notice-body">
-            바이러스가 아니라 개인 제작 프로그램에 유료 디지털 서명이 없어 Windows 11 보안 기능이 기본 차단하는 현상입니다.
+            개인 제작 프로그램이라 Windows 11 보안 기능이 처음 실행을 막는 현상입니다.
             <ol>
-              <li>화면 맨 아래 검색창(돋보기)에 <strong>스마트 앱 컨트롤</strong>을 입력하고 설정 창을 엽니다.</li>
-              <li>설정을 <strong>[끔]</strong>으로 변경합니다. (기본 백신인 Windows Defender 실시간 보호는 그대로 유지됩니다.)</li>
-              <li>바탕화면의 「키움 자동매매」 아이콘을 다시 더블클릭하면 정상 실행됩니다.</li>
+              <li>작업표시줄 검색창에 <strong>스마트 앱 컨트롤</strong>을 입력해 설정을 엽니다.</li>
+              <li>설정을 <strong>[끔]</strong>으로 바꿉니다. (기본 백신 보호는 그대로 유지됩니다.)</li>
+              <li>「키움 자동매매」 아이콘을 다시 실행합니다.</li>
             </ol>
           </div>
         </details>
 
         <details class="notice-box">
-          <summary>macOS에서 "확인되지 않은 개발자" 또는 보안 경고가 뜰 때</summary>
+          <summary>
+            <span class="summary-inner">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span>macOS에서 "확인되지 않은 개발자" 경고가 뜰 때</span>
+            </span>
+          </summary>
           <div class="notice-body">
-            개인 제작 앱에 Apple 공증 서명이 없어 macOS Gatekeeper가 처음 실행을 막는 현상입니다.
+            개인 제작 앱이라 macOS 보안 기능이 처음 실행을 막는 현상입니다.
             <ol>
-              <li>다운로드한 <strong>.zip</strong> 파일의 압축을 풀고 앱을 <strong>응용 프로그램(Applications)</strong> 폴더로 옮깁니다.</li>
-              <li>앱 아이콘을 <strong>우클릭(Control + 클릭) → 열기</strong>를 누릅니다.</li>
-              <li>그래도 차단되면 <strong>시스템 설정 → 개인정보 보호 및 보안</strong> 아래쪽의 <strong>[확인 없이 열기]</strong>를 클릭해 실행합니다.</li>
+              <li>압축을 푼 앱을 <strong>응용 프로그램(Applications)</strong> 폴더로 옮깁니다.</li>
+              <li>앱 아이콘을 <strong>우클릭 → 열기</strong>를 누릅니다.</li>
+              <li>차단되면 <strong>시스템 설정 → 개인정보 보호 및 보안</strong> 하단의 <strong>[확인 없이 열기]</strong>를 클릭합니다.</li>
             </ol>
           </div>
         </details>
 
         <div id="faq" class="faq-list" aria-label="자주 묻는 질문">
           <details class="faq-item">
-            <summary>처음 사용할 때 모의투자(가상 자금) 계좌로 어떻게 연습하나요?</summary>
-            <p>상단 계좌 전환 영역에서 파란색 바가 표시되는 모의투자 계좌에 키움 Open API 모의투자 간편 키를 연결하면 가상 자금으로 모든 자동매매·예약 매수·익절·손절 기능을 그대로 연습할 수 있습니다.</p>
+            <summary>모의투자 계좌로 먼저 연습할 수 있나요?</summary>
+            <p>네. 상단에서 모의투자(파랑) 계좌를 선택하고 키움 모의투자 키를 연결하면 가상 자금으로 모든 기능을 연습할 수 있습니다.</p>
           </details>
           <details class="faq-item">
-            <summary>휴대폰 텔레그램 알림은 어떤 내용을 알려주나요?</summary>
-            <p>텔레그램 봇 토큰과 채팅 ID를 한 번만 입력해 두면 외출 중에도 종목 포착, 매수 체결, 익절·손절 매도 수익률, 그리고 현금 부족·마감 시각 등 매수가 건너뛰어진 이유까지 한글로 실시간 발송됩니다.</p>
+            <summary>휴대폰 텔레그램으로 어떤 알림이 오나요?</summary>
+            <p>종목 포착, 매수·매도 체결 수익률, 현금 부족 등 미매수 사유까지 실시간으로 발송됩니다.</p>
           </details>
           <details class="faq-item">
             <summary>목표가 예약 매수는 어떻게 동작하나요?</summary>
-            <p>관심 종목마다 바로 매수, 내려오면 매수(저점), 오르면 매수(돌파) 조건과 종목별 최대 매수 금액을 지정할 수 있습니다. 장중 실시간 주가를 감시하다 목표가에 닿을 때만 예수금 100% 범위 안에서 자동 매수합니다.</p>
+            <p>종목별로 바로 매수 · 내려오면 매수 · 오르면 매수와 최대 금액을 정해두면 목표가 도달 시에만 자동 매수합니다.</p>
           </details>
           <details class="faq-item">
-            <summary>자동매매 중 PC가 절전 모드로 들어가거나 실수로 창을 닫으면 어떻게 되나요?</summary>
-            <p>자동매매 가동 중에는 프로그램이 Windows 절전 모드를 자동으로 막아줍니다. 또한 보유 종목이 남아 있을 때 실수로 창을 닫으려 해도 즉시 종료되지 않고 확인 경고 배너가 먼저 표시됩니다.</p>
+            <summary>실행 중 PC가 절전되거나 실수로 창을 닫으면 어떻게 되나요?</summary>
+            <p>자동매매 중에는 절전을 자동으로 막아주며, 보유 종목이 있으면 창을 닫기 전 확인 경고가 먼저 뜹니다.</p>
           </details>
         </div>
       </div>
@@ -1525,32 +1652,38 @@
       <div class="wrap license-request-grid">
         <div>
         <div class="section-head" style="margin-bottom: 18px;">
-          <h2>7일 무료 체험 사용권 요청하기</h2>
-          <p>이메일 주소를 남겨주시면 확인 후 결제 없이 <strong>7일 무료 체험 사용권(KIWOOM-...)</strong>을 보내드립니다.</p>
+          <h2>7일 무료 체험 요청</h2>
+          <p>이메일을 남기면 결제 없이 <strong>7일 무료 체험 사용권</strong>을 보내드립니다.</p>
         </div>
         <ul class="license-guide-list">
-          <li>1. 사용권 번호를 받으실 이메일 주소만 입력하고 요청 버튼을 누르세요.</li>
-          <li>2. 이미 프로그램을 설치하셨다면 1단계 화면의 <strong>고유번호 복사</strong> 값(WIN-...)을 함께 적어주시면 내 PC 전용 체험 키로 바로 발급해 드립니다.</li>
-          <li>3. 발급된 7일 체험 번호를 1단계 화면에 붙여넣고, 먼저 모의투자 계좌에서 모든 기능을 부담 없이 테스트해 보세요.</li>
+          <li>1. 이메일 주소만 입력해 요청하시면 7일 체험 키를 보내드립니다.</li>
+          <li>2. 앱 설치 후 확인되는 PC 고유번호를 함께 적으면 바로 적용할 수 있습니다.</li>
+          <li>3. 먼저 모의투자 계좌에서 부담 없이 테스트해 보세요.</li>
         </ul>
         </div>
 
         <div class="license-form-card">
           <form id="license-request-form" novalidate>
             <div class="form-field">
-              <label for="req-email">라이선스 키 받을 이메일 주소 (필수)</label>
+              <label for="req-email">이메일 주소 (필수)</label>
               <input id="req-email" name="email" type="email" required autocomplete="email" placeholder="예: hong@naver.com" />
-              <p class="form-hint">발급된 7일 무료 체험 번호(KIWOOM-...)를 이 이메일로 보내드립니다.</p>
+              <p class="form-hint">7일 무료 체험 키를 이 이메일로 보내드립니다.</p>
             </div>
 
             <div class="form-field">
-              <label for="req-machine">내 PC 고유번호 (선택 · 설치 후 확인 가능)</label>
-              <input id="req-machine" name="machine_id" type="text" placeholder="예: WIN-75002647-... (설치 전이면 비워두세요)" />
+              <label for="req-machine">PC 고유번호 (선택)</label>
+              <input id="req-machine" name="machine_id" type="text" placeholder="설치 전이면 비워두세요" />
             </div>
 
             <div class="form-actions">
-              <button type="submit" id="req-submit-btn" class="btn-primary">7일 무료 체험 키 요청하기</button>
-              <button type="button" id="req-copy-btn" class="btn-secondary">요청 내용 복사</button>
+              <button type="submit" id="req-submit-btn" class="btn-primary">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                <span id="req-submit-label">7일 무료 체험 키 요청하기</span>
+              </button>
+              <button type="button" id="req-copy-btn" class="btn-secondary">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>요청 내용 복사</span>
+              </button>
             </div>
 
             <div id="req-status" class="form-status" role="status" aria-live="polite"></div>
@@ -1568,17 +1701,21 @@
         <div class="download-band-actions">
           <div class="hero-cta" style="margin-bottom: 0;">
             <a class="btn-white js-win-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.14/KiwoomAutoTrader-Setup-v0.1.14.exe">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3V5.5zm8.5-1.2L21 3v8.5h-9.5V4.3zM3 12.5h7.5v7.1L3 18.5v-6zm8.5 0H21V21l-9.5-1.3v-7.2z"/></svg>
               <span class="js-win-download-label">Windows 다운로드 (v0.1.14)</span>
             </a>
             <a class="btn-white js-mac-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.14/kiwoom-auto-trader-macos-arm64.zip">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.85-1.01 2.96 1.08.08 2.16-.54 2.83-1.34z"/></svg>
               <span class="js-mac-download-label">macOS 다운로드 (v0.1.14)</span>
             </a>
             <a class="btn-outline-white" href="assets/manual.pdf" download="키움_자동매매_사용설명서.pdf">
-              설명서 PDF 다운로드
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+              <span>설명서 PDF 다운로드</span>
             </a>
           </div>
           <a class="inline-link-light" href="assets/manual.pdf" target="_blank" rel="noopener">
-            그림 사용 설명서 새 탭에서 바로 보기 ↗
+            <span>그림 사용 설명서 새 탭에서 바로 보기</span>
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
           </a>
         </div>
       </div>
@@ -1587,16 +1724,19 @@
 
   <footer id="disclaimer">
     <div class="wrap">
-      <p class="disclaimer-title">투자 위험 및 면책 고지</p>
+      <p class="disclaimer-title">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span>투자 위험 및 면책 고지</span>
+      </p>
       <p class="disclaimer-text">
         본 프로그램은 사용자가 직접 설정한 조건에 따라 주문을 보조하는 매매 도구이며, 자본시장법상 투자자문·투자일임·종목 추천·수익률 보장이 아닙니다.
         시장 급변, 체결 지연(슬리피지), 키움증권 API·통신·PC 장애 및 설정 오류 등 프로그램 사용과 직·간접적으로 관련된 모든 투자 손실과 책임은 사용자 본인에게 있으며,
         개발자는 이에 대해 민·형사상 어떠한 법적·금전적 배상 책임도 지지 않습니다. 실전 계좌 적용 전 반드시 모의투자 계좌에서 충분히 검증한 뒤 사용해 주세요.
       </p>
       <div class="footer-meta">
-        <span>키움 자동매매 프로그램 공식 배포 페이지</span>
+        <span>키움 자동매매 공식 배포 페이지</span>
         <a href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases" target="_blank" rel="noopener">
-          전체 릴리스 버전 기록 보기 (GitHub Releases)
+          이전 버전 보기
         </a>
       </div>
     </div>
@@ -1618,24 +1758,24 @@
         connect: {
           img: "assets/connect-modal.png",
           alt: "키움증권 Open API 앱 키·비밀 키·계좌번호 입력으로 1초 연결하는 간편 연결 화면 번호 가이드",
-          caption: "번호 가이드를 따라 붙여넣기만 하면 계좌가 바로 연결됩니다.",
-          title: "키움 간편 키 붙여넣기로 1초 만에 계좌 연결",
-          desc: "복잡한 ActiveX나 별도 공동인증서 프로그램 없이 키움 Open API 앱 키·비밀 키·계좌번호만 입력하면 즉시 연결됩니다.",
+          caption: "번호 순서대로 입력하면 계좌가 바로 연결됩니다.",
+          title: "키움 간편 키로 1초 만에 계좌 연결",
+          desc: "복잡한 보안 프로그램 없이 키움 앱 키·계좌번호만 입력하면 즉시 연결됩니다.",
           points: [
-            "모의투자·실전투자 계좌를 각각 따로 등록해 안전하게 분리",
-            "입력한 API 키는 내 Windows 계정 전용 DPAPI로 암호화 보관",
-            "연결 즉시 계좌 예수금과 보유 종목을 자동으로 불러옴"
+            "모의투자·실전투자 계좌를 각각 따로 등록",
+            "API 키는 내 PC에만 암호화 보관 (외부 전송 없음)",
+            "연결 즉시 예수금과 보유 종목 자동 조회"
           ],
           subImages: []
         },
         watchlist: {
           img: "assets/watchlist-ann.png",
           alt: "코스피·코스닥 4,332개 전 종목 한글 검색 및 체크박스 선택 화면 번호 가이드",
-          caption: "한글 회사 이름으로 찾고 체크박스로 감시 대상만 골라 담습니다.",
-          title: "코스피·코스닥 4,332개 전 종목을 한글로 검색",
-          desc: "종목 코드를 외울 필요가 없습니다. 회사 이름만 한글로 입력해 담고, 왼쪽 체크박스로 자동매매할 종목만 골라 켜고 끌 수 있습니다.",
+          caption: "한글로 종목을 찾고 체크박스로 감시 대상만 선택합니다.",
+          title: "전 종목 한글 검색 · 관심 종목 선택",
+          desc: "회사 이름만 한글로 검색해 담고, 체크박스로 감시할 종목만 켜고 끌 수 있습니다.",
           points: [
-            "한글 이름 일부만 입력해도 즉시 종목 검색",
+            "한글 이름 일부만 입력해도 즉시 검색",
             "체크박스를 켠 종목만 실시간 시세 감시",
             "변경하는 즉시 내 PC에 자동 저장"
           ],
@@ -1644,36 +1784,36 @@
         reserved: {
           img: "assets/reserved-buy.png",
           alt: "종목별 목표가 예약 매수(내려오면 매수·오르면 매수) 및 최대 매수 금액 설정 화면 번호 가이드",
-          caption: "종목마다 원하는 진입 방식과 최대 매수 한도를 다르게 설정합니다.",
-          title: "원하는 가격에 닿을 때만, 정한 한도만큼 예약 매수",
-          desc: "지금 바로 사기 부담스러운 종목은 내려오면 매수(저점) 또는 오르면 매수(돌파)로 걸어두세요. 실시간 주가를 감시하다 목표가에 도달할 때만 자동 매수합니다.",
+          caption: "종목마다 진입 방식과 최대 매수 금액을 개별 설정합니다.",
+          title: "목표가에 닿을 때만 예약 매수",
+          desc: "내려오면 매수(저점) · 오르면 매수(돌파)를 걸어두면 목표가 도달 시에만 자동 매수합니다.",
           points: [
-            "바로 매수 · 내려오면 매수 · 오르면 매수 중 종목별 선택",
-            "종목마다 최대 매수 금액(50만·100만·직접 입력) 개별 지정",
-            "메인 화면에서 예약 감시 중인 현재가와 조건을 실시간 확인"
+            "바로 매수 · 내려오면 매수 · 오르면 매수 선택",
+            "종목별 최대 매수 금액 개별 지정",
+            "현재가와 예약 조건을 메인 화면에서 실시간 확인"
           ],
           subImages: []
         },
         rules: {
           img: "assets/rules-ann.png",
           alt: "익절·손절 비율, 총 운용 예산 및 하루 최대 손실 한도 설정 화면 번호 가이드",
-          caption: "숫자 버튼으로 익절·손절·예산을 맞추고, 아래 텔레그램 알림으로 결과를 받아봅니다.",
-          title: "익절·손절 규칙과 휴대폰 텔레그램 실시간 알림",
-          desc: "숫자 버튼으로 익절·손절·총 운용 예산을 쉽게 맞추고, 휴대폰 텔레그램을 연결하면 외출 중에도 종목 포착·매수·매도·수익률과 미매수 원인을 바로 받아봅니다.",
+          caption: "익절·손절·예산을 맞추고 텔레그램으로 체결 결과를 받아봅니다.",
+          title: "익절·손절 규칙 · 텔레그램 알림",
+          desc: "익절·손절·예산을 버튼으로 맞추고, 매수·매도 체결 결과를 휴대폰 텔레그램으로 받아봅니다.",
           points: [
             "1종목당 배정 금액 미리보기로 예산 실수 예방",
-            "종목 포착 · 매수 체결 · 익절/손절 수익률 텔레그램 발송",
-            "매수가 안 된 이유(현금 부족·마감 시각 등)까지 한글 안내"
+            "포착 · 매수 · 익절/손절 수익률 실시간 알림",
+            "현금 부족 등 미매수 사유까지 한글 안내"
           ],
           subImages: [
             {
               img: "assets/telegram-app.png",
               alt: "프로그램 내 텔레그램 봇 토큰·채팅 ID 입력 및 테스트 발송 설정 화면 번호 가이드",
-              caption: "프로그램 텔레그램 연동 설정 및 테스트 발송"
+              caption: "텔레그램 연동 설정 및 테스트 발송"
             },
             {
-              img: "assets/telegram-phone.png",
-              alt: "휴대폰 텔레그램 앱에 도착한 실시간 매수·익절·손절 알림 화면",
+              img: "assets/telegram-alert.png",
+              alt: "휴대폰 텔레그램 앱에 도착한 연동 완료 및 매도 체결·손절 수익률 실시간 알림 화면",
               caption: "휴대폰 텔레그램 실시간 체결·수익률 알림"
             }
           ]
@@ -1681,13 +1821,13 @@
         emergency: {
           img: "assets/emergency-banner.png",
           alt: "장중 이상 상황 시 클릭 한 번으로 모든 자동매매를 즉시 중단하는 긴급 비상정지 배너 화면 번호 가이드",
-          caption: "급변장이나 예기치 않은 상황에서도 버튼 한 번으로 즉시 모든 자동 주문을 멈춥니다.",
-          title: "이상 상황 시 한 번에 멈추는 긴급 비상정지",
-          desc: "장중 시황이 급변하거나 매매를 즉시 중단해야 할 때 상단 비상정지 버튼을 누르면 신규 매수와 자동 감시가 곧바로 정지됩니다.",
+          caption: "버튼 한 번으로 모든 자동 주문을 즉시 멈춥니다.",
+          title: "클릭 한 번으로 긴급 비상정지",
+          desc: "급변장에서도 상단 비상정지 버튼 한 번으로 모든 자동 주문을 즉시 멈춥니다.",
           points: [
-            "어느 화면에서든 바로 누를 수 있는 상단 긴급 정지 제어",
-            "하루 최대 손실 한도 도달 시에도 자동으로 신규 매수 차단",
-            "비상정지 해제 전까지 의도치 않은 재주문을 원천 방지"
+            "어느 화면에서든 바로 누르는 상단 긴급 정지",
+            "하루 최대 손실 도달 시 자동으로 신규 매수 중단",
+            "해제 전까지 의도치 않은 재주문 방지"
           ],
           subImages: []
         }
@@ -1870,7 +2010,7 @@
           if (rel.published_at) {
             const d = rel.published_at.slice(0, 10);
             document.querySelectorAll(".js-release-date").forEach(function (el) {
-              el.textContent = " · 배포일 " + d;
+              el.textContent = " · " + d;
             });
           }
         })
@@ -1885,6 +2025,7 @@
       const emailInput = document.getElementById("req-email");
       const machineInput = document.getElementById("req-machine");
       const submitBtn = document.getElementById("req-submit-btn");
+      const submitLabel = document.getElementById("req-submit-label");
       const copyBtn = document.getElementById("req-copy-btn");
       const statusBox = document.getElementById("req-status");
       if (!form || !submitBtn || !statusBox) return;
@@ -1932,7 +2073,7 @@
         }
 
         submitBtn.disabled = true;
-        submitBtn.textContent = "요청 전송 중...";
+        if (submitLabel) submitLabel.textContent = "요청 전송 중...";
         statusBox.className = "form-status";
 
         fetch("https://formsubmit.co/ajax/artinc5233@gmail.com", {
@@ -1972,7 +2113,7 @@
           })
           .finally(function () {
             submitBtn.disabled = false;
-            submitBtn.textContent = "7일 무료 체험 키 요청하기";
+            if (submitLabel) submitLabel.textContent = "7일 무료 체험 키 요청하기";
           });
       });
     })();
