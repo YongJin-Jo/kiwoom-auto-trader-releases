@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>키움 자동매매 프로그램 — Windows 공식 다운로드</title>
+  <meta name="description" content="키움증권 계좌에 간편 키로 바로 연결해 예약 매수, 익절·손절, 텔레그램 알림까지 자동으로 관리하는 Windows 데스크톱 자동매매 프로그램." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --canvas: #ffffff;
+      --surface: #f5f7fa;
+      --surface-warm: #fff8f3;
+      --ink: #111827;
+      --ink-muted: #4b5563;
+      --navy: #153e75;
+      --navy-hover: #0f2f5a;
+      --signal-red: #c81e1e;
+      --warn-amber: #b45309;
+      --line: #dce3ec;
+      --max-w: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--canvas);
+      color: var(--ink);
+      font-size: 17px;
+      line-height: 1.65;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      font-feature-settings: "tnum" 1;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid #2563eb;
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* 상단 네비게이션 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--navy);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--navy);
+      color: #ffffff;
+      border: 1px solid var(--navy);
+      border-radius: 8px;
+      padding: 13px 22px;
+      font-size: 16px;
+      font-weight: 600;
+      transition: background-color 140ms ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-hover);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 13px 20px;
+      font-size: 16px;
+      font-weight: 600;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--navy);
+      background: var(--surface);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 14px;
+    }
+
+    /* 히어로 섹션 */
+    .hero {
+      padding: 64px 0 72px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+      background: #eaf1fb;
+      padding: 5px 12px;
+      border-radius: 6px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(32px, 4.2vw, 44px);
+      line-height: 1.24;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .hero-lead {
+      margin: 0 0 28px;
+      font-size: 18px;
+      line-height: 1.65;
+      color: var(--ink-muted);
+      max-width: 46ch;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .release-meta {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .release-meta strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .hero-frame {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .hero-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid #d1d9e6;
+    }
+
+    .hero-caption {
+      margin: 10px 4px 2px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    /* 공통 섹션 */
+    .section {
+      padding: 76px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-tint {
+      background: var(--surface);
+    }
+
+    .section-head {
+      max-width: 66ch;
+      margin-bottom: 36px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 10px;
+      font-size: clamp(25px, 3vw, 32px);
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 17px;
+    }
+
+    /* 실제 화면 쇼케이스 (대화형 탭) */
+    .screen-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .screen-tab {
+      background: #ffffff;
+      color: var(--ink-muted);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      transition: all 140ms ease;
+    }
+
+    .screen-tab:hover {
+      border-color: var(--navy);
+      color: var(--ink);
+    }
+
+    .screen-tab[aria-selected="true"] {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .screen-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+      gap: 32px;
+      align-items: start;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .screen-stage img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+    }
+
+    .screen-copy h3 {
+      margin: 4px 0 12px;
+      font-size: 22px;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+
+    .screen-copy p {
+      margin: 0 0 18px;
+      font-size: 16px;
+      color: var(--ink-muted);
+    }
+
+    .screen-points {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .screen-points li {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    /* 안전장치 구조표 */
+    .safety-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 2px solid var(--ink);
+    }
+
+    .safety-item {
+      padding: 24px 28px 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .safety-item:nth-child(even) {
+      padding-left: 28px;
+      padding-right: 0;
+      border-left: 1px solid var(--line);
+    }
+
+    .safety-item h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .safety-item p {
+      margin: 0;
+      font-size: 15.5px;
+      color: var(--ink-muted);
+      max-width: 52ch;
+    }
+
+    /* 시작 순서 (실제 4단계 시퀀스) */
+    .steps-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .step-item {
+      border-top: 3px solid var(--navy);
+      padding-top: 18px;
+    }
+
+    .step-num {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .step-item h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      line-height: 1.35;
+    }
+
+    .step-item p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    /* Windows 11 스마트 앱 컨트롤 안내 아코디언 */
+    .notice-box {
+      margin-top: 36px;
+      background: var(--surface-warm);
+      border: 1px solid #f1c5a2;
+      border-left: 4px solid var(--warn-amber);
+      border-radius: 8px;
+      padding: 18px 22px;
+    }
+
+    .notice-box summary {
+      font-weight: 700;
+      font-size: 16px;
+      color: #7c2d12;
+      cursor: pointer;
+    }
+
+    .notice-body {
+      margin-top: 12px;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .notice-body ol {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    .notice-body li {
+      margin-bottom: 4px;
+    }
+
+    /* 하단 다운로드 & 면책 고지 */
+    .download-band {
+      padding: 64px 0;
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .download-band-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .download-band h2 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 3vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .download-band p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 16px;
+    }
+
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      color: var(--navy);
+      border: 1px solid #ffffff;
+      border-radius: 8px;
+      padding: 13px 22px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .btn-white:hover {
+      background: #eff6ff;
+    }
+
+    .btn-outline-white {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 8px;
+      padding: 13px 20px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .btn-outline-white:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    footer {
+      padding: 40px 0 56px;
+      background: var(--surface);
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .disclaimer-title {
+      font-weight: 700;
+      color: var(--signal-red);
+      margin: 0 0 8px;
+      font-size: 14.5px;
+    }
+
+    .disclaimer-text {
+      margin: 0 0 18px;
+      max-width: 82ch;
+      line-height: 1.65;
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 13.5px;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .screen-stage,
+      .safety-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .safety-item:nth-child(even) {
+        padding-left: 0;
+        border-left: none;
+      }
+
+      .steps-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .steps-list {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar-inner {
+        height: 60px;
+      }
+
+      .hero {
+        padding: 40px 0 48px;
+      }
+
+      .section {
+        padding: 52px 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span>키움 자동매매</span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#screens">실제 화면</a>
+        <a href="#safety">안전장치</a>
+        <a href="#install">설치 순서</a>
+        <a href="#disclaimer">면책 고지</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn-secondary btn-sm" href="assets/manual.pdf" target="_blank" rel="noopener">설명서 PDF</a>
+        <a class="btn-primary btn-sm js-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.11/KiwoomAutoTrader-Setup-v0.1.11.exe">설치 파일 받기</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="hero-meta">
+            <span>Windows 10 / 11 전용</span>
+            <span>|</span>
+            <span class="js-version-text">최신 버전 v0.1.11</span>
+          </div>
+          <h1>키움증권 계좌에 바로 연결하는 Windows 자동매매</h1>
+          <p class="hero-lead">
+            복잡한 보안 프로그램이나 별도 설정 없이 키움 간편 키로 1초 만에 연결됩니다.
+            한글로 종목을 골라 목표가 예약 매수, 자동 익절·손절, 휴대폰 텔레그램 알림까지 한 화면에서 관리하세요.
+          </p>
+          <div class="hero-cta">
+            <a class="btn-primary js-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.11/KiwoomAutoTrader-Setup-v0.1.11.exe">
+              <span class="js-download-label">최신 설치 파일 다운로드 (v0.1.11)</span>
+            </a>
+            <a class="btn-secondary" href="assets/manual.pdf" target="_blank" rel="noopener">
+              그림 사용 설명서 PDF 열기
+            </a>
+          </div>
+          <p class="release-meta">
+            파일명: <strong class="js-asset-name">KiwoomAutoTrader-Setup-v0.1.11.exe</strong>
+            (<span class="js-asset-size">약 6.7 MB</span>)
+            <span class="js-release-date"></span>
+          </p>
+        </div>
+
+        <figure class="hero-frame" style="margin: 0;">
+          <img src="assets/main-dashboard.png" alt="키움 자동매매 메인 화면 — 모의투자 계좌, 예약 매수 감시, 보유 종목 실시간 수익률 및 수동 매도 버튼" />
+          <figcaption class="hero-caption">
+            실제 Windows 11 실행 화면 — 상단 파랑(모의투자) / 주황(실전투자) 색상으로 계좌를 바로 구분합니다.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="screens" class="section section-tint">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>어려운 개발 용어 없이, 화면만 보고 바로 씁니다</h2>
+          <p>주식 투자 경험만 있으면 50대 분도 10분 안에 연동하고 매일 아침 버튼 한 번으로 가동할 수 있습니다.</p>
+        </div>
+
+        <div class="screen-tabs" role="tablist" aria-label="실제 화면 보기">
+          <button type="button" class="screen-tab" role="tab" aria-selected="true" data-tab="watchlist">한글 종목 검색</button>
+          <button type="button" class="screen-tab" role="tab" aria-selected="false" data-tab="reserved">목표가 예약 매수</button>
+          <button type="button" class="screen-tab" role="tab" aria-selected="false" data-tab="rules">익절·손절 · 텔레그램 알림</button>
+        </div>
+
+        <div class="screen-stage" id="screen-stage">
+          <img id="stage-img" src="assets/watchlist-search.png" alt="코스피·코스닥 4,332개 전 종목 한글 검색 화면" />
+          <div class="screen-copy">
+            <h3 id="stage-title">코스피·코스닥 4,332개 전 종목을 한글로 검색</h3>
+            <p id="stage-desc">종목 코드를 외울 필요가 없습니다. 회사 이름만 한글로 입력해 담고, 왼쪽 체크박스로 자동매매할 종목만 골라 켜고 끌 수 있습니다.</p>
+            <ul class="screen-points" id="stage-points">
+              <li>한글 초성·이름 일부만 입력해도 즉시 검색</li>
+              <li>체크박스를 켠 종목만 실시간 시세 감시</li>
+              <li>변경하는 즉시 내 PC에 자동 저장</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="safety" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>실수와 사고를 막는 기본 안전장치</h2>
+          <p>자동매매에서 가장 중요한 것은 수익보다 사고 예방입니다. 계좌와 자금을 지키는 안전 규칙을 기본으로 내장했습니다.</p>
+        </div>
+
+        <div class="safety-grid">
+          <div class="safety-item">
+            <h3>미수(빚) 거래 원천 차단</h3>
+            <p>내 주문가능현금(예수금 100%) 범위 안에서만 정수 수량을 계산합니다. 종목당 예산보다 1주 가격이 비싸면 매수를 건너뛰고 이유를 안내합니다.</p>
+          </div>
+          <div class="safety-item">
+            <h3>하루 최대 손실 도달 시 자동 중단</h3>
+            <p>당일 실현손익과 평가손익 합계가 설정한 손실 한도(기본 -3%)에 닿으면 그날 신규 매수를 자동으로 멈춥니다.</p>
+          </div>
+          <div class="safety-item">
+            <h3>수동 매도 따닥 방지 및 진행 상태 표시</h3>
+            <p>수동 매도나 계좌 새로고침 버튼을 누르면 서버 체결 응답이 올 때까지 버튼이 잠기며 진행 상태를 명확히 보여줍니다.</p>
+          </div>
+          <div class="safety-item">
+            <h3>실전투자 전환 2차 확인 및 색상 구분</h3>
+            <p>모의투자는 파란 바, 실전투자는 주황 바로 구분되며 실전 계좌로 바꿀 때는 한 번 더 확인 배너가 뜹니다.</p>
+          </div>
+          <div class="safety-item">
+            <h3>장중 절전 방지 및 보유 중 실수 종료 차단</h3>
+            <p>자동매매 가동 중에는 PC 절전 모드를 자동으로 막아주며, 보유 종목이 있을 때 실수로 창을 닫아도 경고 배너가 먼저 뜹니다.</p>
+          </div>
+          <div class="safety-item">
+            <h3>키움 API 키 Windows DPAPI 암호화 보관</h3>
+            <p>입력한 키움 앱 키·비밀 키와 텔레그램 토큰은 외부 서버에 전송되지 않으며, 내 Windows 계정 전용 암호화로 안전하게 저장됩니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="section section-tint">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>설치부터 첫 가동까지 4단계</h2>
+          <p>처음 사용하실 때는 반드시 모의투자(가상 자금) 계좌로 먼저 연습해 보세요.</p>
+        </div>
+
+        <ol class="steps-list">
+          <li class="step-item">
+            <span class="step-num">1단계</span>
+            <h3>설치 파일 실행</h3>
+            <p>위 버튼에서 받은 설치 파일(.exe)을 실행해 다음만 누르면 바탕화면에 아이콘이 생성됩니다.</p>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2단계</span>
+            <h3>사용권 인증 및 면책 동의</h3>
+            <p>발급받은 사용권 번호(KIWOOM-...)를 붙여넣고 투자 위험·면책 안내에 동의해 인증합니다.</p>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3단계</span>
+            <h3>키움 간편 키 연결</h3>
+            <p>키움 Open API 홈페이지에서 받은 앱 키·비밀 키·계좌번호를 붙여넣으면 1초 만에 연결됩니다.</p>
+          </li>
+          <li class="step-item">
+            <span class="step-num">4단계</span>
+            <h3>종목·예산 설정 후 시작</h3>
+            <p>종목과 예약 목표가, 익절·손절 기준을 정한 뒤 매일 아침 자동매매 시작 버튼을 누르면 됩니다.</p>
+          </li>
+        </ol>
+
+        <details class="notice-box">
+          <summary>Windows 11에서 "스마트 앱 컨트롤이 안전하지 않을 수 있는 앱을 차단했습니다" 창이 뜰 때</summary>
+          <div class="notice-body">
+            바이러스가 아니라 개인 제작 프로그램에 유료 디지털 서명이 없어 Windows 11 보안 기능이 기본 차단하는 현상입니다.
+            <ol>
+              <li>화면 맨 아래 검색창(돋보기)에 <strong>스마트 앱 컨트롤</strong>을 입력하고 설정 창을 엽니다.</li>
+              <li>설정을 <strong>[끔]</strong>으로 변경합니다. (기본 백신인 Windows Defender 실시간 보호는 그대로 유지됩니다.)</li>
+              <li>바탕화면의 「키움 자동매매」 아이콘을 다시 더블클릭하면 정상 실행됩니다.</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="download-band">
+      <div class="wrap download-band-inner">
+        <div>
+          <h2>그림 설명서와 함께 지금 바로 시작해 보세요</h2>
+          <p>설치 후 새 버전이 나오면 프로그램 안에서 자동으로 업데이트를 안내합니다.</p>
+        </div>
+        <div class="hero-cta" style="margin-bottom: 0;">
+          <a class="btn-white js-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.11/KiwoomAutoTrader-Setup-v0.1.11.exe">
+            <span class="js-download-label">최신 설치 파일 다운로드 (v0.1.11)</span>
+          </a>
+          <a class="btn-outline-white" href="assets/manual.pdf" target="_blank" rel="noopener">
+            그림 설명서 PDF (9페이지)
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="disclaimer">
+    <div class="wrap">
+      <p class="disclaimer-title">투자 위험 및 면책 고지</p>
+      <p class="disclaimer-text">
+        본 프로그램은 사용자가 직접 설정한 조건에 따라 주문을 보조하는 매매 도구이며, 자본시장법상 투자자문·투자일임·종목 추천·수익률 보장이 아닙니다.
+        시장 급변, 체결 지연(슬리피지), 키움증권 API·통신·PC 장애 및 설정 오류 등 프로그램 사용과 직·간접적으로 관련된 모든 투자 손실과 책임은 사용자 본인에게 있으며,
+        개발자는 이에 대해 민·형사상 어떠한 법적·금전적 배상 책임도 지지 않습니다. 실전 계좌 적용 전 반드시 모의투자 계좌에서 충분히 검증한 뒤 사용해 주세요.
+      </p>
+      <div class="footer-meta">
+        <span>키움 자동매매 프로그램 공식 배포 페이지</span>
+        <a href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases" target="_blank" rel="noopener">
+          전체 릴리스 버전 기록 보기 (GitHub Releases)
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 실제 화면 쇼케이스 탭 전환
+    (function () {
+      const SCREENS = {
+        watchlist: {
+          img: "assets/watchlist-search.png",
+          alt: "코스피·코스닥 4,332개 전 종목 한글 검색 화면",
+          title: "코스피·코스닥 4,332개 전 종목을 한글로 검색",
+          desc: "종목 코드를 외울 필요가 없습니다. 회사 이름만 한글로 입력해 담고, 왼쪽 체크박스로 자동매매할 종목만 골라 켜고 끌 수 있습니다.",
+          points: [
+            "한글 이름 일부만 입력해도 즉시 종목 검색",
+            "체크박스를 켠 종목만 실시간 시세 감시",
+            "변경하는 즉시 내 PC에 자동 저장"
+          ]
+        },
+        reserved: {
+          img: "assets/reserved-buy.png",
+          alt: "종목별 목표가 예약 매수 및 최대 매수 금액 설정 화면",
+          title: "원하는 가격에 닿을 때만, 정한 한도만큼 예약 매수",
+          desc: "지금 바로 사기 부담스러운 종목은 내려오면 매수(저점) 또는 오르면 매수(돌파)로 걸어두세요. 실시간 주가를 감시하다 목표가에 도달할 때만 자동 매수합니다.",
+          points: [
+            "바로 매수 · 내려오면 매수 · 오르면 매수 중 종목별 선택",
+            "종목마다 최대 매수 금액(50만·100만·직접 입력) 개별 지정",
+            "메인 화면에서 예약 감시 중인 현재가와 조건을 실시간 확인"
+          ]
+        },
+        rules: {
+          img: "assets/rules-telegram.png",
+          alt: "익절·손절·예산 규칙 및 휴대폰 텔레그램 알림 설정 화면",
+          title: "익절·손절 규칙과 휴대폰 텔레그램 실시간 알림",
+          desc: "숫자 버튼으로 익절·손절·총 운용 예산을 쉽게 맞추고, 휴대폰 텔레그램을 연결하면 외출 중에도 종목 포착·매수·매도·수익률과 미매수 원인을 바로 받아봅니다.",
+          points: [
+            "1종목당 배정 금액 미리보기로 예산 실수 예방",
+            "종목 포착 · 매수 체결 · 익절/손절 수익률 텔레그램 발송",
+            "매수가 안 된 이유(현금 부족·마감 시각 등)까지 한글 안내"
+          ]
+        }
+      };
+
+      const tabs = document.querySelectorAll(".screen-tab");
+      const imgEl = document.getElementById("stage-img");
+      const titleEl = document.getElementById("stage-title");
+      const descEl = document.getElementById("stage-desc");
+      const pointsEl = document.getElementById("stage-points");
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          const key = tab.getAttribute("data-tab");
+          const data = SCREENS[key];
+          if (!data) return;
+
+          tabs.forEach(function (t) {
+            t.setAttribute("aria-selected", t === tab ? "true" : "false");
+          });
+          imgEl.src = data.img;
+          imgEl.alt = data.alt;
+          titleEl.textContent = data.title;
+          descEl.textContent = data.desc;
+          pointsEl.innerHTML = data.points
+            .map(function (p) { return "<li>" + p + "</li>"; })
+            .join("");
+        });
+      });
+    })();
+
+    // GitHub Releases 최신 버전 자동 조회 (항상 최신 Setup.exe로 다운로드 버튼 자동 갱신)
+    (function () {
+      fetch("https://api.github.com/repos/YongJin-Jo/kiwoom-auto-trader-releases/releases/latest")
+        .then(function (res) {
+          if (!res.ok) throw new Error("status " + res.status);
+          return res.json();
+        })
+        .then(function (rel) {
+          const tag = rel.tag_name || "";
+          const assets = Array.isArray(rel.assets) ? rel.assets : [];
+          const setup = assets.find(function (a) {
+            return typeof a.name === "string" && /^KiwoomAutoTrader-Setup-.*\.exe$/i.test(a.name);
+          });
+          if (!tag || !setup || !setup.browser_download_url) return;
+
+          document.querySelectorAll(".js-download-link").forEach(function (el) {
+            el.href = setup.browser_download_url;
+          });
+          document.querySelectorAll(".js-download-label").forEach(function (el) {
+            el.textContent = "최신 설치 파일 다운로드 (" + tag + ")";
+          });
+          document.querySelectorAll(".js-version-text").forEach(function (el) {
+            el.textContent = "최신 버전 " + tag;
+          });
+          document.querySelectorAll(".js-asset-name").forEach(function (el) {
+            el.textContent = setup.name;
+          });
+          if (typeof setup.size === "number" && setup.size > 0) {
+            const mb = (setup.size / (1024 * 1024)).toFixed(1);
+            document.querySelectorAll(".js-asset-size").forEach(function (el) {
+              el.textContent = mb + " MB";
+            });
+          }
+          if (rel.published_at) {
+            const d = rel.published_at.slice(0, 10);
+            document.querySelectorAll(".js-release-date").forEach(function (el) {
+              el.textContent = " · 배포일 " + d;
+            });
+          }
+        })
+        .catch(function () {
+          // 오프라인 또는 API 제한 시 HTML에 내장된 v0.1.11 기본 링크 유지
+        });
+    })();
+  </script>
+</body>
+</html>
