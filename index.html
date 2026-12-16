@@ -961,6 +961,96 @@
         scroll-behavior: auto;
       }
     }
+    /* 이용 요금 섹션 */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .pricing-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pricing-card.is-featured {
+      border: 2px solid var(--navy);
+      background: #f8fbff;
+    }
+
+    .pricing-tag {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 5px;
+      margin-bottom: 10px;
+      background: #eaf1fb;
+      color: var(--navy);
+    }
+
+    .pricing-card.is-featured .pricing-tag {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .pricing-name {
+      margin: 0 0 8px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .pricing-price {
+      margin: 0 0 4px;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .pricing-sub {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .pricing-sub s {
+      color: #94a3b8;
+      margin-right: 4px;
+    }
+
+    .pricing-features {
+      list-style: none;
+      margin: 0 0 22px;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .pricing-features li {
+      padding: 6px 0;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+
+    .pricing-note {
+      margin: 18px 0 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 920px) {
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     /* 사용권(라이선스 키) 이메일 요청 섹션 */
     .license-request-grid {
       display: grid;
@@ -1077,6 +1167,7 @@
         <a href="#screens">실제 화면</a>
         <a href="#safety">안전장치</a>
         <a href="#install">설치 순서</a>
+        <a href="#pricing">이용 요금</a>
         <a href="#license-request">사용권 요청</a>
         <a href="#faq">자주 묻는 질문</a>
         <a href="#disclaimer">면책 고지</a>
@@ -1318,6 +1409,69 @@
             <p>자동매매 가동 중에는 프로그램이 Windows 절전 모드를 자동으로 막아줍니다. 또한 보유 종목이 남아 있을 때 실수로 창을 닫으려 해도 즉시 종료되지 않고 확인 경고 배너가 먼저 표시됩니다.</p>
           </details>
         </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section section-tint">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>부담 없이 7일 무료 체험 후 결정하세요</h2>
+          <p>먼저 모의투자 계좌에서 7일간 모든 기능을 직접 써보시고, 본인 매매 스타일에 맞을 때 이용권을 신청하시면 됩니다.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="pricing-card">
+            <div>
+              <span class="pricing-tag">사전 검증용</span>
+              <h3 class="pricing-name">무료 체험 (7일)</h3>
+              <p class="pricing-price">0원</p>
+              <p class="pricing-sub">결제 정보 없이 이메일만으로 즉시 신청</p>
+              <ul class="pricing-features">
+                <li>모의투자 · 실전투자 전 기능 7일 체험</li>
+                <li>4,332종목 한글 검색 · 목표가 예약 매수</li>
+                <li>텔레그램 포착 · 체결 · 미매수 원인 알림</li>
+                <li>그림 사용 설명서 PDF 제공</li>
+              </ul>
+            </div>
+            <button type="button" class="btn-secondary js-select-plan" data-plan="무료 체험 (7일)">7일 무료 체험 요청</button>
+          </article>
+
+          <article class="pricing-card">
+            <div>
+              <span class="pricing-tag">얼리버드 특가</span>
+              <h3 class="pricing-name">1개월 이용권</h3>
+              <p class="pricing-price">19,000원</p>
+              <p class="pricing-sub"><s>정가 29,000원</s> 30일 기준 · 1 PC 전용</p>
+              <ul class="pricing-features">
+                <li>실전투자 · 모의투자 무제한 전환 사용</li>
+                <li>자동 익절 · 손절 · 일일 손실 중단 안전장치</li>
+                <li>사용 기간 중 새 버전 자동 업데이트 무료</li>
+                <li>이메일 안내 후 계좌이체/간편 결제 진행</li>
+              </ul>
+            </div>
+            <button type="button" class="btn-secondary js-select-plan" data-plan="1개월 사용권">1개월 사용권 요청</button>
+          </article>
+
+          <article class="pricing-card is-featured">
+            <div>
+              <span class="pricing-tag">가장 많이 선택 · 약 35% 절감</span>
+              <h3 class="pricing-name">1년 이용권</h3>
+              <p class="pricing-price">149,000원</p>
+              <p class="pricing-sub"><s>정가 199,000원</s> 월 약 12,400원 · 1년</p>
+              <ul class="pricing-features">
+                <li>1개월 이용권의 모든 기능 포함</li>
+                <li>1년 내내 기능 업그레이드 · 자동 업데이트 무료</li>
+                <li>PC 교체 시 1회 무료 재발급 지원</li>
+                <li>우선 이메일 기술 지원</li>
+              </ul>
+            </div>
+            <button type="button" class="btn-primary js-select-plan" data-plan="1년 사용권">1년 사용권 요청</button>
+          </article>
+        </div>
+
+        <p class="pricing-note">
+          안내: 모든 이용권은 기간제 사용권(1 PC 기준)으로 제공되며, 아래 폼에서 이메일로 요청하시면 확인 후 발급·안내 메일을 보내드립니다.
+        </p>
       </div>
     </section>
 
@@ -1673,6 +1827,23 @@
       const copyBtn = document.getElementById("req-copy-btn");
       const statusBox = document.getElementById("req-status");
       if (!form || !submitBtn || !statusBox) return;
+
+      // 요금제 카드 버튼 클릭 시 희망 사용 기간 자동 선택 후 신청 폼으로 이동
+      document.querySelectorAll(".js-select-plan").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const plan = btn.getAttribute("data-plan");
+          if (plan && planSelect) {
+            planSelect.value = plan;
+          }
+          const section = document.getElementById("license-request");
+          if (section) {
+            section.scrollIntoView({ behavior: "smooth" });
+          }
+          if (emailInput) {
+            setTimeout(function () { emailInput.focus(); }, 300);
+          }
+        });
+      });
 
       function showStatus(kind, msg) {
         statusBox.className = "form-status " + (kind === "ok" ? "is-success" : "is-error");
