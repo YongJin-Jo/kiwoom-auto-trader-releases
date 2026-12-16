@@ -961,6 +961,108 @@
         scroll-behavior: auto;
       }
     }
+    /* 사용권(라이선스 키) 이메일 요청 섹션 */
+    .license-request-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .license-guide-list {
+      list-style: none;
+      margin: 20px 0 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .license-guide-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .license-form-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 26px;
+    }
+
+    .form-field {
+      margin-bottom: 16px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .form-field input,
+    .form-field select {
+      width: 100%;
+      font: inherit;
+      font-size: 15.5px;
+      padding: 11px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .form-field input:focus,
+    .form-field select:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(21, 62, 117, 0.14);
+    }
+
+    .form-hint {
+      margin: 5px 0 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .form-status {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      display: none;
+    }
+
+    .form-status.is-success {
+      display: block;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      color: #166534;
+    }
+
+    .form-status.is-error {
+      display: block;
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+    }
+
+    @media (max-width: 920px) {
+      .license-request-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -975,6 +1077,7 @@
         <a href="#screens">실제 화면</a>
         <a href="#safety">안전장치</a>
         <a href="#install">설치 순서</a>
+        <a href="#license-request">사용권 요청</a>
         <a href="#faq">자주 묻는 질문</a>
         <a href="#disclaimer">면책 고지</a>
       </nav>
@@ -1214,6 +1317,58 @@
             <summary>자동매매 중 PC가 절전 모드로 들어가거나 실수로 창을 닫으면 어떻게 되나요?</summary>
             <p>자동매매 가동 중에는 프로그램이 Windows 절전 모드를 자동으로 막아줍니다. 또한 보유 종목이 남아 있을 때 실수로 창을 닫으려 해도 즉시 종료되지 않고 확인 경고 배너가 먼저 표시됩니다.</p>
           </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="license-request" class="section">
+      <div class="wrap license-request-grid">
+        <div>
+          <div class="section-head" style="margin-bottom: 18px;">
+            <h2>이메일로 사용권(라이선스 키) 요청하기</h2>
+            <p>이메일 주소를 남겨주시면 확인 후 입력하신 이메일로 사용권 번호(KIWOOM-...)를 보내드립니다.</p>
+          </div>
+          <ul class="license-guide-list">
+            <li>1. 받을 이메일 주소와 성함(또는 닉네임)을 입력하고 요청 버튼을 누르세요.</li>
+            <li>2. 이미 프로그램을 설치하셨다면 1단계 화면의 <strong>고유번호 복사</strong> 값(WIN-...)을 함께 적어주시면 내 PC 전용 키로 바로 발급해 드립니다.</li>
+            <li>3. 발급된 사용권 번호는 입력하신 이메일로 전달되며, 프로그램 1단계 화면에 붙여넣어 바로 시작할 수 있습니다.</li>
+          </ul>
+        </div>
+
+        <div class="license-form-card">
+          <form id="license-request-form" novalidate>
+            <div class="form-field">
+              <label for="req-email">라이선스 키 받을 이메일 주소 (필수)</label>
+              <input id="req-email" name="email" type="email" required autocomplete="email" placeholder="예: hong@naver.com" />
+              <p class="form-hint">발급된 사용권 번호(KIWOOM-...)를 이 이메일로 보내드립니다.</p>
+            </div>
+
+            <div class="form-field">
+              <label for="req-name">성함 또는 닉네임 (필수)</label>
+              <input id="req-name" name="name" type="text" required autocomplete="name" placeholder="예: 홍길동" />
+            </div>
+
+            <div class="form-field">
+              <label for="req-plan">희망 사용 기간</label>
+              <select id="req-plan" name="plan">
+                <option value="무료 체험 (7일)">무료 체험 (7일)</option>
+                <option value="1개월 사용권" selected>1개월 사용권</option>
+                <option value="1년 사용권">1년 사용권</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="req-machine">내 PC 고유번호 (선택 · 설치 후 확인 가능)</label>
+              <input id="req-machine" name="machine_id" type="text" placeholder="예: WIN-75002647-... (설치 전이면 비워두세요)" />
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="req-submit-btn" class="btn-primary">이메일로 라이선스 키 요청하기</button>
+              <button type="button" id="req-copy-btn" class="btn-secondary">요청 내용 복사</button>
+            </div>
+
+            <div id="req-status" class="form-status" role="status" aria-live="polite"></div>
+          </form>
         </div>
       </div>
     </section>
@@ -1505,6 +1660,117 @@
         .catch(function () {
           // 오프라인 또는 API 제한 시 HTML에 내장된 v0.1.11 기본 링크 유지
         });
+    })();
+
+    // 이메일 라이선스 키 요청 폼 처리 (FormSubmit AJAX 전송 + 복사/메일 폴백)
+    (function () {
+      const form = document.getElementById("license-request-form");
+      const emailInput = document.getElementById("req-email");
+      const nameInput = document.getElementById("req-name");
+      const planSelect = document.getElementById("req-plan");
+      const machineInput = document.getElementById("req-machine");
+      const submitBtn = document.getElementById("req-submit-btn");
+      const copyBtn = document.getElementById("req-copy-btn");
+      const statusBox = document.getElementById("req-status");
+      if (!form || !submitBtn || !statusBox) return;
+
+      function showStatus(kind, msg) {
+        statusBox.className = "form-status " + (kind === "ok" ? "is-success" : "is-error");
+        statusBox.textContent = msg;
+      }
+
+      function buildPlainSummary() {
+        const email = emailInput.value.trim();
+        const name = nameInput.value.trim();
+        const plan = planSelect.value;
+        const machine = machineInput.value.trim() || "(설치 전 미입력)";
+        return [
+          "[키움 자동매매 라이선스 키 요청]",
+          "- 받을 이메일: " + email,
+          "- 성함/닉네임: " + name,
+          "- 희망 기간: " + plan,
+          "- PC 고유번호: " + machine
+        ].join("\n");
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          const text = buildPlainSummary();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              showStatus("ok", "요청 내용이 복사되었습니다. artinc5233@gmail.com 으로 붙여넣어 보내셔도 됩니다.");
+            }).catch(function () {
+              showStatus("err", "복사에 실패했습니다. 위 입력 칸 내용을 직접 복사해 주세요.");
+            });
+          } else {
+            showStatus("err", "이 브라우저에서는 자동 복사가 지원되지 않습니다. artinc5233@gmail.com 으로 메일을 보내주세요.");
+          }
+        });
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const email = emailInput.value.trim();
+        const name = nameInput.value.trim();
+        const plan = planSelect.value;
+        const machine = machineInput.value.trim() || "(설치 전 미입력)";
+
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showStatus("err", "라이선스 키를 받으실 올바른 이메일 주소를 입력해 주세요.");
+          emailInput.focus();
+          return;
+        }
+        if (!name) {
+          showStatus("err", "성함 또는 닉네임을 입력해 주세요.");
+          nameInput.focus();
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "요청 전송 중...";
+        statusBox.className = "form-status";
+
+        fetch("https://formsubmit.co/ajax/artinc5233@gmail.com", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            _subject: "[키움 자동매매] 라이선스 키 요청 - " + name + " (" + plan + ")",
+            _replyto: email,
+            _template: "table",
+            받을_이메일: email,
+            성함_닉네임: name,
+            희망_기간: plan,
+            PC_고유번호: machine
+          })
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error("status " + res.status);
+            return res.json();
+          })
+          .then(function () {
+            showStatus(
+              "ok",
+              "요청이 정상 접수되었습니다! 확인 후 입력하신 이메일(" + email + ")로 사용권 번호(KIWOOM-...)를 보내드리겠습니다."
+            );
+            form.reset();
+          })
+          .catch(function () {
+            const subject = encodeURIComponent("[키움 자동매매] 라이선스 키 요청 - " + name);
+            const body = encodeURIComponent(buildPlainSummary());
+            showStatus(
+              "err",
+              "자동 전송에 일시적 문제가 발생했습니다. 아래 '요청 내용 복사' 버튼을 눌러 artinc5233@gmail.com 으로 직접 보내주세요."
+            );
+            window.location.href = "mailto:artinc5233@gmail.com?subject=" + subject + "&body=" + body;
+          })
+          .finally(function () {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "이메일로 라이선스 키 요청하기";
+          });
+      });
     })();
   </script>
 </body>
