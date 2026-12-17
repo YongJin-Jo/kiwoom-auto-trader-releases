@@ -1033,6 +1033,10 @@
         grid-template-columns: 1fr;
       }
 
+      .safety-item {
+        padding: 20px 0;
+      }
+
       .safety-item:nth-child(even) {
         padding-left: 0;
         border-left: none;
@@ -1100,6 +1104,55 @@
         height: 220px;
       }
 
+      /* 모바일 카드·패널 여백 및 탭 최적화 */
+      .screen-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 4px;
+      }
+
+      .screen-tabs::-webkit-scrollbar {
+        display: none;
+      }
+
+      .screen-tab {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        padding: 9px 14px;
+        font-size: 14px;
+      }
+
+      .screen-stage {
+        padding: 16px;
+        gap: 20px;
+      }
+
+      .proof-card {
+        padding: 14px;
+      }
+
+      .license-form-card {
+        padding: 18px 16px;
+      }
+
+      .notice-box {
+        padding: 14px 16px;
+      }
+
+      .notice-box summary {
+        font-size: 15px;
+      }
+
+      .faq-item {
+        padding: 14px 16px;
+      }
+
+      .faq-item summary {
+        font-size: 15px;
+      }
+
       /* 모바일에서 액션 버튼 가로 꽉 채우기 */
       .hero .hero-cta {
         grid-template-columns: 1fr;
@@ -1143,6 +1196,50 @@
       .nav-actions .icon-sm {
         width: 13px;
         height: 13px;
+      }
+
+      .hero h1 {
+        font-size: 26px;
+        line-height: 1.28;
+      }
+
+      .hero-lead {
+        font-size: 15.5px;
+        margin-bottom: 22px;
+      }
+
+      .hero-meta {
+        font-size: 12.5px;
+        padding: 4px 9px;
+      }
+
+      .section-head h2,
+      .download-band h2 {
+        font-size: 22px;
+      }
+
+      .section-head p,
+      .download-band p {
+        font-size: 15px;
+      }
+
+      .btn-primary,
+      .btn-mac,
+      .btn-secondary,
+      .btn-white,
+      .btn-outline-white {
+        font-size: 15px;
+        padding: 12px 14px;
+        white-space: nowrap;
+      }
+
+      .notice-box summary,
+      .faq-item summary {
+        font-size: 14.5px;
+      }
+
+      .screen-copy h3 {
+        font-size: 19px;
       }
     }
 
