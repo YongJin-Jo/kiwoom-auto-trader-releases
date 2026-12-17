@@ -1,6 +1,7 @@
-# kiwoom-auto-trader Releases
+# 주식비서 Releases (`kiwoom-auto-trader-releases`)
 
-키움증권 Open API 자동매매 프로그램(`kiwoom-auto-trader`)의 **공식 Windows · macOS 릴리스 및 자동 업데이트 배포 전용 저장소**입니다.
+키움증권·토스증권 Open API 연동 주식 자동매매 프로그램 **주식비서**의 **공식 Windows · macOS 릴리스 및 자동 업데이트 배포 전용 저장소**입니다.
+*(본 프로그램은 특정 증권사의 공식 제휴·제작 프로그램이 아닌 독립 소프트웨어입니다.)*
 
 - **공식 다운로드 페이지**: https://yongjin-jo.github.io/kiwoom-auto-trader-releases/
 - 이 저장소에는 소스코드를 포함하지 않으며, 검증된 실행 패키지와 무결성 체크섬(`SHA256SUMS.txt`)만 [Releases](https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases) 탭에 게시됩니다.
