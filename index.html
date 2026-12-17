@@ -38,10 +38,10 @@
       "name": "키움 자동매매 프로그램",
       "operatingSystem": "Windows 10, Windows 11, macOS",
       "applicationCategory": "FinanceApplication",
-      "softwareVersion": "0.1.14",
+      "softwareVersion": "0.1.16",
       "inLanguage": "ko",
       "url": "https://yongjin-jo.github.io/kiwoom-auto-trader-releases/",
-      "downloadUrl": "https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.14/KiwoomAutoTrader-Setup-v0.1.14.exe",
+      "downloadUrl": "https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.16/KiwoomAutoTrader-Setup-v0.1.16.exe",
       "screenshot": "https://yongjin-jo.github.io/kiwoom-auto-trader-releases/assets/main-dashboard.png",
       "description": "키움증권 계좌에 간편 키로 바로 연결해 예약 매수, 익절·손절, 텔레그램 알림까지 자동으로 관리하는 Windows · macOS 데스크톱 자동매매 프로그램."
     }
@@ -55,26 +55,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Windows 11에서 '스마트 앱 컨트롤이 안전하지 않을 수 있는 앱을 차단했습니다' 창이 뜰 때는 어떻게 해결하나요?",
+          "name": "Windows 11에서 '스마트 앱 컨트롤' 차단 창이 뜰 때는 어떻게 해결하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "바이러스가 아니라 개인 제작 프로그램에 유료 디지털 서명이 없어 Windows 11 보안 기능이 기본 차단하는 현상입니다. 작업표시줄 검색창에 '스마트 앱 컨트롤'을 입력해 설정을 [끔]으로 변경한 뒤 바탕화면 아이콘을 다시 실행하면 정상 작동합니다. Windows Defender 실시간 보호는 그대로 유지됩니다."
+            "text": "개인 제작 프로그램이라 Windows 11 보안 기능이 처음 실행을 막는 현상입니다. 작업표시줄 검색창에 '스마트 앱 컨트롤'을 입력해 설정을 [끔]으로 바꾼 뒤 아이콘을 다시 실행하면 정상 작동합니다. 기본 백신 보호는 그대로 유지됩니다."
           }
         },
         {
           "@type": "Question",
-          "name": "처음 사용할 때 모의투자(가상 자금) 계좌로 어떻게 연습하나요?",
+          "name": "macOS에서 '확인되지 않은 개발자' 경고가 뜰 때는 어떻게 해결하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "프로그램 상단의 계좌 전환 영역에서 파란색 바가 표시되는 모의투자 계좌를 선택하고 키움 Open API 모의투자 간편 키를 연결하면 가상 자금으로 모든 자동매매·예약 매수·익절·손절 기능을 안전하게 연습할 수 있습니다. 실전투자(주황색 바)로 바꿀 때는 2차 확인 배너가 떠 실수를 방지합니다."
+            "text": "압축을 푼 앱을 응용 프로그램(Applications) 폴더로 옮긴 뒤 아이콘을 우클릭하여 열기를 누르거나, 시스템 설정의 개인정보 보호 및 보안 하단에서 [확인 없이 열기]를 클릭하면 실행됩니다."
           }
         },
         {
           "@type": "Question",
-          "name": "휴대폰 텔레그램 알림은 어떤 내용을 알려주나요?",
+          "name": "모의투자 계좌로 먼저 연습할 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "텔레그램 봇 토큰과 채팅 ID를 연결해 두면 외출 중에도 종목 포착, 매수 체결, 익절·손절 매도 수익률, 그리고 현금 부족·마감 시각 등 매수가 건너뛰어진 원인까지 실시간 한글 메시지로 받아볼 수 있습니다."
+            "text": "네. 상단에서 모의투자(파랑) 계좌를 선택하고 키움 모의투자 키를 연결하면 가상 자금으로 모든 기능을 연습할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "휴대폰 텔레그램으로 어떤 알림이 오나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "종목 포착, 매수·매도 체결 수익률, 현금 부족 등 미매수 사유까지 실시간으로 발송됩니다."
           }
         },
         {
@@ -82,15 +90,15 @@
           "name": "목표가 예약 매수는 어떻게 동작하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "관심 종목마다 바로 매수, 내려오면 매수(저점), 오르면 매수(돌파) 중 원하는 조건과 최대 매수 금액을 개별 지정할 수 있습니다. 장중 실시간 시세를 감시하다가 설정한 목표가에 도달했을 때만 주문가능현금(예수금 100%) 범위 안에서 자동 매수합니다."
+            "text": "종목별로 바로 매수 · 내려오면 매수 · 오르면 매수와 최대 금액을 정해두면 목표가 도달 시에만 자동 매수합니다."
           }
         },
         {
           "@type": "Question",
-          "name": "자동매매 실행 중 PC가 절전 모드로 들어가거나 실수로 창을 닫으면 어떻게 되나요?",
+          "name": "실행 중 PC가 절전되거나 실수로 창을 닫으면 어떻게 되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "자동매매가 가동 중인 동안에는 프로그램이 Windows 절전 모드 진입을 자동으로 방지합니다. 또한 보유 종목이 남아 있는 상태에서 실수로 창 닫기 버튼을 눌러도 즉시 종료되지 않고 확인 경고 배너가 먼저 표시됩니다."
+            "text": "자동매매 중에는 절전을 자동으로 막아주며, 보유 종목이 있으면 창을 닫기 전 확인 경고가 먼저 뜹니다."
           }
         }
       ]
@@ -1466,11 +1474,11 @@
           <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
           <span>설명서 PDF</span>
         </a>
-        <a class="btn-primary btn-sm js-win-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.14/KiwoomAutoTrader-Setup-v0.1.14.exe">
+        <a class="btn-primary btn-sm js-win-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.16/KiwoomAutoTrader-Setup-v0.1.16.exe">
           <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3V5.5zm8.5-1.2L21 3v8.5h-9.5V4.3zM3 12.5h7.5v7.1L3 18.5v-6zm8.5 0H21V21l-9.5-1.3v-7.2z"/></svg>
           <span>Windows<span class="nav-btn-suffix"> 받기</span></span>
         </a>
-        <a class="btn-mac btn-sm js-mac-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.14/kiwoom-auto-trader-macos-arm64.zip">
+        <a class="btn-mac btn-sm js-mac-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.16/kiwoom-auto-trader-macos-arm64.zip">
           <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.85-1.01 2.96 1.08.08 2.16-.54 2.83-1.34z"/></svg>
           <span>macOS<span class="nav-btn-suffix"> 받기</span></span>
         </a>
@@ -1485,18 +1493,18 @@
           <div class="hero-meta">
             <span>Windows · macOS 지원</span>
             <span>|</span>
-            <span class="js-version-text">최신 버전 v0.1.14</span>
+            <span class="js-version-text">최신 버전 v0.1.16</span>
           </div>
           <h1>키움증권 계좌에 바로 연결하는 Windows · macOS 자동매매</h1>
           <p class="hero-lead">
             키움 간편 키로 1초 만에 연결하고, 목표가 예약 매수·자동 익절·손절·텔레그램 알림까지 한 화면에서 관리하세요.
           </p>
           <div class="hero-cta">
-            <a class="btn-primary js-win-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.14/KiwoomAutoTrader-Setup-v0.1.14.exe">
+            <a class="btn-primary js-win-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.16/KiwoomAutoTrader-Setup-v0.1.16.exe">
               <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3V5.5zm8.5-1.2L21 3v8.5h-9.5V4.3zM3 12.5h7.5v7.1L3 18.5v-6zm8.5 0H21V21l-9.5-1.3v-7.2z"/></svg>
               <span>Windows 다운로드</span>
             </a>
-            <a class="btn-mac js-mac-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.14/kiwoom-auto-trader-macos-arm64.zip">
+            <a class="btn-mac js-mac-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.16/kiwoom-auto-trader-macos-arm64.zip">
               <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.85-1.01 2.96 1.08.08 2.16-.54 2.83-1.34z"/></svg>
               <span>macOS 다운로드</span>
             </a>
@@ -1898,11 +1906,11 @@
         </div>
         <div class="download-band-actions">
           <div class="hero-cta" style="margin-bottom: 0;">
-            <a class="btn-white js-win-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.14/KiwoomAutoTrader-Setup-v0.1.14.exe">
+            <a class="btn-white js-win-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.16/KiwoomAutoTrader-Setup-v0.1.16.exe">
               <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3V5.5zm8.5-1.2L21 3v8.5h-9.5V4.3zM3 12.5h7.5v7.1L3 18.5v-6zm8.5 0H21V21l-9.5-1.3v-7.2z"/></svg>
               <span>Windows 다운로드</span>
             </a>
-            <a class="btn-white js-mac-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.14/kiwoom-auto-trader-macos-arm64.zip">
+            <a class="btn-white js-mac-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.16/kiwoom-auto-trader-macos-arm64.zip">
               <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.85-1.01 2.96 1.08.08 2.16-.54 2.83-1.34z"/></svg>
               <span>macOS 다운로드</span>
             </a>
@@ -2213,7 +2221,7 @@
           }
         })
         .catch(function () {
-          // 오프라인 또는 API 제한 시 HTML에 내장된 v0.1.14 기본 링크 유지
+          // 오프라인 또는 API 제한 시 HTML에 내장된 v0.1.16 기본 링크 유지
         });
     })();
 
