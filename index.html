@@ -1496,9 +1496,9 @@
             <span>|</span>
             <span class="js-version-text">최신 버전 v0.1.19</span>
           </div>
-          <h1>키움증권 계좌에 바로 연결하는 Windows · macOS 자동매매</h1>
+          <h1>키움증권 · 토스증권 계좌를 한 번에 연결하는 주식비서</h1>
           <p class="hero-lead">
-            키움 간편 키로 1초 만에 연결하고, 목표가 예약 매수·자동 익절·손절·텔레그램 알림까지 한 화면에서 관리하세요.
+            키움·토스 Open API로 1초 만에 동시 연결하고, KRX·넥스트레이드(08:00~20:00) 확장 거래, 목표가 예약 매수, 차트 신호 수식, 자동 익절·손절·텔레그램 알림까지 한 화면에서 관리하세요.
           </p>
           <div class="hero-cta">
             <a class="btn-primary js-win-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.19/KiwoomAutoTrader-Setup-v0.1.19.exe">
@@ -1509,7 +1509,7 @@
               <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.85-1.01 2.96 1.08.08 2.16-.54 2.83-1.34z"/></svg>
               <span>macOS 다운로드</span>
             </a>
-            <a class="btn-secondary" href="assets/manual.pdf" download="키움_자동매매_사용설명서.pdf">
+            <a class="btn-secondary" href="assets/manual.pdf" download="주식비서_사용설명서.pdf">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
               <span>설명서 PDF 다운로드</span>
             </a>
@@ -1552,11 +1552,12 @@
         </div>
 
         <div class="screen-tabs" role="tablist" aria-label="실제 화면 보기">
-          <button type="button" class="screen-tab" role="tab" aria-selected="true" data-tab="connect">1. 간편 키 1초 연결</button>
+          <button type="button" class="screen-tab" role="tab" aria-selected="true" data-tab="connect">1. 키움·토스 1초 연결</button>
           <button type="button" class="screen-tab" role="tab" aria-selected="false" data-tab="watchlist">2. 한글 종목 검색</button>
           <button type="button" class="screen-tab" role="tab" aria-selected="false" data-tab="reserved">3. 목표가 예약 매수</button>
-          <button type="button" class="screen-tab" role="tab" aria-selected="false" data-tab="rules">4. 익절·손절 · 텔레그램</button>
-          <button type="button" class="screen-tab" role="tab" aria-selected="false" data-tab="emergency">5. 긴급 비상정지</button>
+          <button type="button" class="screen-tab" role="tab" aria-selected="false" data-tab="signals">4. 차트 매수 신호 수식</button>
+          <button type="button" class="screen-tab" role="tab" aria-selected="false" data-tab="rules">5. 익절·손절·넥스트레이드</button>
+          <button type="button" class="screen-tab" role="tab" aria-selected="false" data-tab="emergency">6. 긴급 비상정지</button>
         </div>
 
         <div class="screen-stage" id="screen-stage">
@@ -1606,36 +1607,36 @@
               <span class="safety-icon" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
               </span>
-              <span>미수(빚) 거래 원천 차단</span>
+              <span>기존 보유 종목 자동 매도금지 · 미수 차단</span>
             </h3>
-            <p>주문가능현금(예수금 100%) 안에서만 매수하며, 예산보다 1주 가격이 비싸면 자동으로 건너뜁니다.</p>
+            <p>이미 보유 중이던 종목은 자동으로 매도금지 보호되며, 중지 상태 자동매도 차단·예수금 100% 한도 매수로 사고를 막습니다.</p>
           </div>
           <div class="safety-item">
             <h3>
               <span class="safety-icon" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
               </span>
-              <span>하루 최대 손실 도달 시 자동 중단</span>
+              <span>하루 최대 손실 중단 · 계좌 간 중복 매수 방지</span>
             </h3>
-            <p>당일 손실이 설정한 한도(기본 -3%)에 닿으면 그날 신규 매수를 자동으로 멈춥니다.</p>
+            <p>당일 손실이 설정 한도(기본 -3%)에 닿으면 신규 매수를 자동 중단하며, 멀티 계좌 동시 운용 시 동일 종목 중복 매수를 차단합니다.</p>
           </div>
           <div class="safety-item">
             <h3>
               <span class="safety-icon" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
               </span>
-              <span>수동 매도 중복 클릭 방지</span>
+              <span>수동 매도 중복 클릭 방지 · 비상정지</span>
             </h3>
-            <p>매도·새로고침 처리 중에는 버튼이 잠겨 실수로 중복 주문되는 일을 막아줍니다.</p>
+            <p>매도·새로고침 처리 중에는 버튼이 잠겨 실수 중복 주문을 막아주며, 상단 긴급 비상정지로 모든 자동 주문을 즉시 멈춥니다.</p>
           </div>
           <div class="safety-item">
             <h3>
               <span class="safety-icon" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
               </span>
-              <span>실전투자 2차 확인 · 색상 구분</span>
+              <span>키움·토스 멀티 계좌 · 실전 2차 확인</span>
             </h3>
-            <p>모의(파랑)와 실전(주황)을 색상으로 구분하고, 실전 전환 시 한 번 더 확인합니다.</p>
+            <p>키움 모의/실전과 토스증권 계좌를 동시에 연결·전환할 수 있으며, 실전 계좌는 주황색 배지와 2차 확인으로 실수를 방지합니다.</p>
           </div>
           <div class="safety-item">
             <h3>
@@ -1651,9 +1652,9 @@
               <span class="safety-icon" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
               </span>
-              <span>API 키 내 PC 암호화 보관</span>
+              <span>OS 보안 저장소(키체인·자격 증명) 분리 보관</span>
             </h3>
-            <p>키움 API 키와 텔레그램 토큰은 외부 서버에 전송되지 않고 내 PC에만 암호화 저장됩니다.</p>
+            <p>증권사 API 키와 텔레그램 토큰은 외부 서버에 전송되지 않고 macOS 키체인 · Windows 자격 증명 관리자에 안전하게 분리 저장됩니다.</p>
           </div>
         </div>
 
@@ -1771,20 +1772,28 @@
 
         <div id="faq" class="faq-list" aria-label="자주 묻는 질문">
           <details class="faq-item">
+            <summary>어떤 증권사를 지원하나요? 동시에 여러 계좌도 쓸 수 있나요?</summary>
+            <p>키움증권(모의·실전)과 토스증권 Open API(실전)를 공식 지원하며, 상단 멀티 계좌 바에서 여러 계좌를 동시에 연결해 전환·관리할 수 있습니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>기존에 들고 있던 종목이 자동으로 팔리지 않나요?</summary>
+            <p>안전합니다. 연결 시 이미 보유 중이던 종목은 자동으로 '매도금지' 보호가 걸리며, 자동매매 중지 상태에서는 어떠한 자동 매도 주문도 나가지 않습니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>프리마켓·애프터마켓(넥스트레이드) 거래도 되나요?</summary>
+            <p>네. [매매 규칙 설정]에서 KRX 정규장(09:00~15:30)뿐 아니라 KRX + 넥스트레이드 확장 거래시간(08:00~20:00)을 버튼 한 번으로 선택할 수 있습니다.</p>
+          </details>
+          <details class="faq-item">
             <summary>모의투자 계좌로 먼저 연습할 수 있나요?</summary>
             <p>네. 상단에서 모의투자(파랑) 계좌를 선택하고 키움 모의투자 키를 연결하면 가상 자금으로 모든 기능을 연습할 수 있습니다.</p>
           </details>
           <details class="faq-item">
+            <summary>영웅문 차트 신호 수식이나 목표가 예약 매수도 지원하나요?</summary>
+            <p>네. 영웅문 신호검색 수식(RSI·CROSSUP 등)을 그대로 복사·붙여넣기해 매수 조건으로 쓸 수 있고, 종목별 목표가 예약 매수(내려오면/오르면 매수)와 최대 금액도 지정할 수 있습니다.</p>
+          </details>
+          <details class="faq-item">
             <summary>휴대폰 텔레그램으로 어떤 알림이 오나요?</summary>
             <p>종목 포착, 매수·매도 체결 수익률, 현금 부족 등 미매수 사유까지 실시간으로 발송됩니다.</p>
-          </details>
-          <details class="faq-item">
-            <summary>목표가 예약 매수는 어떻게 동작하나요?</summary>
-            <p>종목별로 바로 매수 · 내려오면 매수 · 오르면 매수와 최대 금액을 정해두면 목표가 도달 시에만 자동 매수합니다.</p>
-          </details>
-          <details class="faq-item">
-            <summary>실행 중 PC가 절전되거나 실수로 창을 닫으면 어떻게 되나요?</summary>
-            <p>자동매매 중에는 절전을 자동으로 막아주며, 보유 종목이 있으면 창을 닫기 전 확인 경고가 먼저 뜹니다.</p>
           </details>
         </div>
       </div>
@@ -1965,14 +1974,14 @@
       const SCREENS = {
         connect: {
           img: "assets/connect-modal.png",
-          alt: "키움증권 Open API 앱 키·비밀 키·계좌번호 입력으로 1초 연결하는 간편 연결 화면 번호 가이드",
-          caption: "번호 순서대로 입력하면 계좌가 바로 연결됩니다.",
-          title: "키움 간편 키로 1초 만에 계좌 연결",
-          desc: "복잡한 보안 프로그램 없이 키움 앱 키·계좌번호만 입력하면 즉시 연결됩니다.",
+          alt: "키움증권·토스증권 Open API 간편 키 입력으로 1초 연결하는 화면 번호 가이드",
+          caption: "키움증권과 토스증권 계좌를 간편 키로 1초 만에 연결합니다.",
+          title: "키움·토스 Open API 1초 동시 연결",
+          desc: "복잡한 보안 프로그램 없이 키움 간편 키와 토스증권 Open API를 한 화면에서 동시에 연결·관리합니다.",
           points: [
-            "모의투자·실전투자 계좌를 각각 따로 등록",
-            "API 키는 내 PC에만 암호화 보관 (외부 전송 없음)",
-            "연결 즉시 예수금과 보유 종목 자동 조회"
+            "키움 모의/실전 · 토스증권 멀티 계좌 동시 연결 지원",
+            "API 키는 OS 보안 저장소(키체인·자격 증명)에 안전 분리 보관",
+            "연결 즉시 예수금 조회 및 기존 보유 종목 자동 매도금지 보호"
           ],
           subImages: []
         },
@@ -1983,7 +1992,7 @@
           title: "전 종목 한글 검색 · 관심 종목 선택",
           desc: "회사 이름만 한글로 검색해 담고, 체크박스로 감시할 종목만 켜고 끌 수 있습니다.",
           points: [
-            "한글 이름 일부만 입력해도 즉시 검색",
+            "코스피·코스닥 4,332개 전 종목 한글 초성/부분 검색",
             "체크박스를 켠 종목만 실시간 시세 감시",
             "변경하는 즉시 내 PC에 자동 저장"
           ],
@@ -2002,16 +2011,29 @@
           ],
           subImages: []
         },
+        signals: {
+          img: "assets/signals-formula.png",
+          alt: "영웅문 차트 매수 신호 수식 편집기 및 원클릭 수식 복사·붙여넣기 화면",
+          caption: "영웅문 신호검색 수식을 그대로 붙여넣어 매수 필터로 활용합니다.",
+          title: "영웅문 차트 매수 신호 수식 그대로 적용",
+          desc: "RSI·CROSSUP·이동평균 등 영웅문에서 쓰던 신호검색 수식을 그대로 복사·붙여넣기해 자동 매수 조건으로 적용합니다.",
+          points: [
+            "추천 단타 돌파 템플릿 1클릭 불러오기 지원",
+            "여러 수식을 OR(하나라도 맞으면) / AND(모두 맞아야)로 조합",
+            "수식 오류 즉시 검사 및 원클릭 복사·붙여넣기 지원"
+          ],
+          subImages: []
+        },
         rules: {
           img: "assets/rules-ann.png",
-          alt: "익절·손절 비율, 총 운용 예산 및 하루 최대 손실 한도 설정 화면 번호 가이드",
-          caption: "익절·손절·예산을 맞추고 텔레그램으로 체결 결과를 받아봅니다.",
-          title: "익절·손절 규칙 · 텔레그램 알림",
-          desc: "익절·손절·예산을 버튼으로 맞추고, 매수·매도 체결 결과를 휴대폰 텔레그램으로 받아봅니다.",
+          alt: "익절·손절·트레일링 스탑, KRX/넥스트레이드 08:00~20:00 거래시간 및 총 운용 예산 설정 화면",
+          caption: "고정 익절·트레일링 스탑·넥스트레이드 거래시간을 버튼으로 설정합니다.",
+          title: "익절·손절 · 넥스트레이드(08~20시) · 텔레그램",
+          desc: "고정 익절·트레일링 스탑과 KRX/넥스트레이드 확장 거래시간을 버튼으로 맞추고, 체결 결과를 텔레그램으로 받아봅니다.",
           points: [
-            "1종목당 배정 금액 미리보기로 예산 실수 예방",
-            "포착 · 매수 · 익절/손절 수익률 실시간 알림",
-            "현금 부족 등 미매수 사유까지 한글 안내"
+            "KRX 정규장(09~15:30) 및 넥스트레이드 확장장(08~20:00) 지원",
+            "고정 익절 / 고점 추적 트레일링 스탑 · 1종목당 예산 미리보기",
+            "포착 · 매수 · 익절/손절 수익률 및 미매수 사유 실시간 텔레그램 알림"
           ],
           subImages: [
             {
