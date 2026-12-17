@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>주식비서 — 키움 모의투자 무료 · 키움·토스 주식 자동매매 (Windows · macOS)</title>
-  <meta name="description" content="키움 모의투자는 사용권 없이 평생 무료! 키움·토스 Open API로 1초 연결해 예약 매수, 차트 매수 신호, 익절·손절, 넥스트레이드(08~20시)까지 자동 관리하는 Windows · macOS 자동매매 프로그램." />
-  <meta name="keywords" content="주식비서, 주식 자동매매 프로그램, 키움증권 API 자동매매, 토스증권 API 자동매매, 맥 주식 자동매매, macOS 자동매매, 예약 매수, 텔레그램 주식 알림, Windows 자동매매" />
+  <meta name="description" content="키움 모의투자 무료 이용 가능! 키움·토스 Open API로 1초 연결해 예약 매수, 차트 매수 신호, 익절·손절, 넥스트레이드(08~20시)까지 자동 관리하는 Windows · macOS 자동매매 프로그램." />
+  <meta name="keywords" content="주식비서, 주식 자동매매 프로그램, 키움증권 API 자동매매, 토스증권 API 자동매매, 맥 주식 자동매매, macOS 자동매매, 미니PC 주식 자동매매, N100 자동매매, 저사양 PC 자동매매, 예약 매수, 텔레그램 주식 알림, Windows 자동매매" />
   <meta name="robots" content="index, follow" />
   <meta name="google-site-verification" content="OOhVp7yAVZH1Jp_05N_nzVu9N1Fqsy7a1IlZn4fBhzU" />
   <link rel="canonical" href="https://yongjin-jo.github.io/kiwoom-auto-trader-releases/" />
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:site_name" content="주식비서" />
   <meta property="og:title" content="주식비서 — 키움 모의투자 무료 · 키움·토스 주식 자동매매 (Windows · macOS)" />
-  <meta property="og:description" content="키움 모의투자는 사용권 없이 평생 무료! 키움·토스 Open API 1초 연결, 예약 매수, 차트 매수 신호, 익절·손절, 넥스트레이드(08~20시) 지원 Windows · macOS 자동매매 프로그램." />
+  <meta property="og:description" content="키움 모의투자 무료 이용 가능! 키움·토스 Open API 1초 연결, 예약 매수, 차트 매수 신호, 익절·손절, 넥스트레이드(08~20시) 지원 Windows · macOS 자동매매 프로그램." />
   <meta property="og:url" content="https://yongjin-jo.github.io/kiwoom-auto-trader-releases/" />
   <meta property="og:image" content="https://yongjin-jo.github.io/kiwoom-auto-trader-releases/assets/main-dashboard.png" />
   <meta property="og:image:width" content="2200" />
@@ -28,7 +28,7 @@
   <!-- Twitter Card 메타 태그 -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="주식비서 — 키움 모의투자 무료 · 키움·토스 주식 자동매매 (Windows · macOS)" />
-  <meta name="twitter:description" content="키움 모의투자는 사용권 없이 평생 무료! 키움·토스 Open API 1초 연결, 예약 매수, 차트 매수 신호, 익절·손절, 넥스트레이드(08~20시) 지원." />
+  <meta name="twitter:description" content="키움 모의투자 무료 이용 가능! 키움·토스 Open API 1초 연결, 예약 매수, 차트 매수 신호, 익절·손절, 넥스트레이드(08~20시) 지원." />
   <meta name="twitter:image" content="https://yongjin-jo.github.io/kiwoom-auto-trader-releases/assets/main-dashboard.png" />
 
   <!-- 구조화 데이터 1: SoftwareApplication -->
@@ -75,7 +75,7 @@
           "name": "모의투자 계좌로 먼저 연습할 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네. 키움 모의투자는 별도 사용권 등록이나 결제 없이 평생 무료로 모든 기능을 무제한 체험할 수 있습니다. 실전 계좌(키움 실전·토스증권)로 전환할 때만 사용권을 등록하시면 됩니다."
+            "text": "네. 키움 모의투자는 별도 사용권 등록 없이 무료로 이용 가능합니다. 실전 계좌(키움 실전·토스증권)로 전환할 때만 사용권을 등록하시면 됩니다."
           }
         },
         {
@@ -92,6 +92,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "종목별로 바로 매수 · 내려오면 매수 · 오르면 매수와 최대 금액을 정해두면 목표가 도달 시에만 자동 매수합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "10~20만 원대 저가 미니PC(N100)나 구형 노트북에서도 잘 돌아가나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. Electron/크롬 기반이 아닌 순수 Rust 네이티브 앱(약 7MB, RAM 수십~100MB대)이며 구형 내장 그래픽·원격 데스크톱(RDP) 폴백, 트레이 백그라운드 GPU 해제, 영웅문 미실행 REST API를 지원해 인텔 N100·셀러론·구형 i3(RAM 4~8GB+, Windows 10/11 64-bit 또는 macOS 13+)에서도 매우 가볍게 동작합니다."
           }
         },
         {
@@ -1458,18 +1466,18 @@
       font-size: 13.5px;
       font-weight: 600;
       padding: 9px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
       text-align: center;
       line-height: 1.45;
     }
-    .promo-ribbon-badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 999px;
-      padding: 1px 9px;
-      font-size: 12px;
-      font-weight: 700;
-      margin-right: 8px;
+    .promo-ribbon-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      opacity: 0.95;
     }
     .hero-free-pill {
       display: inline-flex;
@@ -1502,6 +1510,58 @@
       font-size: 13px;
       color: #334155;
     }
+    /* 저사양·미니PC 초경량 실행 & 권장 사양 카드 */
+    .lightweight-card {
+      margin-top: 22px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .lightweight-card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: #0f172a;
+    }
+    .lightweight-badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .lightweight-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #334155;
+    }
+    .lightweight-specs {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #334155;
+    }
+    .lightweight-specs h4 {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+      color: #0f172a;
+    }
+    @media (max-width: 820px) {
+      .lightweight-card { grid-template-columns: 1fr; }
+    }
     @media (max-width: 720px) {
       .promo-ribbon { font-size: 12.5px; padding: 8px 12px; }
     }
@@ -1509,8 +1569,8 @@
 </head>
 <body>
   <div class="promo-ribbon">
-    <span class="promo-ribbon-badge">FREE</span>
-    키움 모의투자 평생 무료 이용 가능! 별도 사용권 없이 설치 후 1분 만에 바로 시작하세요 · 실전·토스 계좌는 7일 무료 체험 지원
+    <svg class="promo-ribbon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+    <span>모의투자 무료 이용 가능 · 별도 사용권 없이 키움 모의투자를 설치 후 1분 만에 바로 시작하세요 (실전·토스 계좌는 7일 무료 체험 지원)</span>
   </div>
 
   <header class="topbar">
@@ -1550,17 +1610,17 @@
       <div class="wrap hero-grid">
         <div>
           <div class="hero-meta">
-            <span class="hero-free-pill">키움 모의투자 평생 무료 이용 가능</span>
+            <span class="hero-free-pill">모의투자 무료 이용 가능</span>
             <span>Windows · macOS</span>
             <span>|</span>
             <span class="js-version-text">최신 버전 v0.1.29</span>
           </div>
-          <h1>키움 모의투자 평생 무료 이용 가능,<br/>키움·토스 계좌를 한 번에 연결하는 주식비서</h1>
+          <h1>모의투자 무료 이용 가능,<br/>키움·토스 계좌를 한 번에 연결하는 주식비서</h1>
           <p class="hero-lead">
             키움·토스 Open API로 1초 만에 동시 연결하고, KRX·넥스트레이드(08:00~20:00) 확장 거래, 목표가 예약 매수, 쉬운 매수 신호·최근 분봉 미리보기, 자동 익절·손절·텔레그램 알림까지 한 화면에서 관리하세요.
           </p>
           <div class="hero-free-box">
-            <strong>✓ 키움 모의투자 평생 무료 이용 가능</strong> — 별도 사용권·회원가입 없이 설치 후 바로 시작
+            <strong>✓ 키움 모의투자 무료 이용 가능</strong> — 별도 사용권·회원가입 없이 설치 후 바로 시작
             <span class="sub">실전 계좌(키움 실전 · 토스증권)로 전환할 때만 사용권 등록 (실전 7일 무료 체험 키 제공)</span>
           </div>
           <div class="hero-cta">
@@ -1722,6 +1782,28 @@
           </div>
         </div>
 
+        <div class="lightweight-card">
+          <div>
+            <span class="lightweight-badge">초경량 Rust 네이티브 · 약 7MB</span>
+            <h3>10~20만 원대 저가 미니PC(N100) · 구형 노트북에서도 가볍게 돌아갑니다</h3>
+            <ul class="lightweight-list">
+              <li><strong>순수 Rust 네이티브 앱</strong>: Electron·크롬 기반이 아니라 설치 용량 약 7MB, 평상시 RAM 사용량도 수십~100MB대로 매우 가볍습니다.</li>
+              <li><strong>구형 내장 그래픽·원격 데스크톱(RDP) 자동 대응</strong>: 외장 GPU가 없는 환경에서도 소프트웨어 렌더링(tiny-skia)으로 자동 전환되어 정상 실행됩니다.</li>
+              <li><strong>트레이 백그라운드 모드</strong>: 창을 닫고 트레이로 숨기면 GPU·UI 리소스를 해제하고 매매 엔진만 가볍게 유지합니다.</li>
+              <li><strong>영웅문 HTS 미실행(REST API)</strong>: 키움 REST API · 토스 Open API 연결 시 무거운 HTS를 띄우지 않아 저사양 PC에서도 CPU 점유율이 거의 오르지 않습니다.</li>
+            </ul>
+          </div>
+          <div class="lightweight-specs">
+            <h4>최소 권장 사양</h4>
+            <ul class="lightweight-list" style="font-size: 13.5px;">
+              <li><strong>OS</strong>: Windows 10 / 11 (64-bit 필수, 32-bit·Win7 미지원) 또는 macOS 13+</li>
+              <li><strong>CPU</strong>: 인텔 N100 · 셀러론 · 구형 i3 이상 (저가 미니PC 충분)</li>
+              <li><strong>RAM</strong>: 4GB 이상 (Windows 11 기준 8GB 권장)</li>
+              <li><strong>안정 운용 팁</strong>: 장중 전용 PC는 전원 절전·하드 끄기 해제 + 유선 랜(또는 안정적 Wi-Fi)을 권장합니다.</li>
+            </ul>
+          </div>
+        </div>
+
         <div class="proof-grid">
           <figure class="proof-card">
             <div class="proof-card-head">
@@ -1849,7 +1931,11 @@
           </details>
           <details class="faq-item">
             <summary>모의투자 계좌로 먼저 연습할 수 있나요?</summary>
-            <p>네. 상단에서 모의투자(파랑) 계좌를 선택하고 키움 모의투자 키를 연결하면 가상 자금으로 모든 기능을 연습할 수 있습니다.</p>
+            <p>네. 키움 모의투자는 별도 사용권 없이 무료 이용 가능하며, 설치 후 바로 가상 자금으로 모든 기능을 연습할 수 있습니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>10~20만 원대 저가 미니PC(N100)나 구형 노트북에서도 잘 돌아가나요?</summary>
+            <p>네. 순수 Rust 네이티브 앱(약 7MB · RAM 수십~100MB대)으로 제작되어 인텔 N100·셀러론·구형 i3(RAM 4~8GB+, Windows 10/11 64-bit 또는 macOS 13+)에서도 매우 가볍게 동작합니다. 구형 내장 그래픽·원격 데스크톱(RDP) 자동 폴백과 트레이 백그라운드 GPU 해제를 지원하며, REST API 모드에서는 무거운 영웅문 HTS를 띄울 필요가 없습니다.</p>
           </details>
           <details class="faq-item">
             <summary>영웅문 차트 신호 수식이나 목표가 예약 매수도 지원하나요?</summary>
@@ -1979,7 +2065,7 @@
     <section class="download-band">
       <div class="wrap download-band-inner">
         <div>
-          <h2>키움 모의투자 평생 무료 이용 가능 — 지금 1분 만에 시작해 보세요</h2>
+          <h2>모의투자 무료 이용 가능 — 지금 1분 만에 시작해 보세요</h2>
           <p>별도 사용권 없이 모의투자로 먼저 충분히 검증하고, 만족하실 때 실전 계좌로 전환하세요. (Windows · macOS 자동 업데이트 지원)</p>
         </div>
         <div class="download-band-actions">
