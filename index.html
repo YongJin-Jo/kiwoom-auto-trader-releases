@@ -1542,6 +1542,10 @@
       margin-bottom: 6px;
     }
 
+    .remote-detail-field .remote-sub-field + .remote-sub-field {
+      margin-top: 10px;
+    }
+
     .remote-detail-field input {
       width: 100%;
       font: inherit;
@@ -2502,16 +2506,16 @@
           <li>1. 키움 모의투자만 쓰실 경우 아래 신청 없이 바로 다운로드·실행하시면 됩니다.</li>
           <li>2. 키움 실전 · 한국투자 실전 · 토스증권 계좌 연동 시 이메일을 남기면 7일 체험 키를 보내드립니다.</li>
           <li>3. 앱 설치 후 확인되는 PC 고유번호를 함께 적으면 즉시 적용할 수 있습니다.</li>
-          <li>4. 설치나 증권사 API 연결이 어려우시면 원격지원 체크박스를 선택해 함께 요청하실 수 있습니다.</li>
+          <li>4. 설치나 이메일 사용이 어려우시면 <strong>원격지원 체크 후 휴대폰 번호만</strong> 남겨주셔도 전화로 설치를 도와드립니다.</li>
         </ul>
         </div>
 
         <div class="license-form-card">
           <form id="license-request-form" novalidate>
             <div class="form-field">
-              <label for="req-email">이메일 주소 (필수)</label>
+              <label for="req-email" id="req-email-label">이메일 주소 (필수)</label>
               <input id="req-email" name="email" type="email" required autocomplete="email" placeholder="예: hong@naver.com" />
-              <p class="form-hint">7일 무료 체험 키를 이 이메일로 보내드립니다.</p>
+              <p class="form-hint" id="req-email-hint">7일 무료 체험 키를 이 이메일로 보내드립니다.</p>
             </div>
 
             <div class="form-field">
@@ -2524,12 +2528,18 @@
                 <input id="req-remote" name="remote_support" type="checkbox" />
                 <span>
                   <span class="form-checkbox-title">원격 설치·초기 세팅 지원도 함께 신청 (선택)</span>
-                  <span class="form-checkbox-desc">설치, 증권사 API 키 발급, 초기 설정이 어려우시면 원격지원 일정을 안내해 드립니다.</span>
+                  <span class="form-checkbox-desc">이메일 없이 휴대폰 번호만 남기셔도 전화로 설치·증권사 API 연결을 도와드립니다.</span>
                 </span>
               </label>
               <div class="remote-detail-field" id="req-remote-detail" hidden>
-                <label for="req-remote-note">희망 시간 또는 연락처 (선택)</label>
-                <input id="req-remote-note" name="remote_note" type="text" placeholder="예: 평일 저녁 8시 이후 / 카톡·휴대폰 연락처" />
+                <div class="remote-sub-field">
+                  <label for="req-phone">연락받을 휴대폰 번호 (필수)</label>
+                  <input id="req-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="예: 010-1234-5678" />
+                </div>
+                <div class="remote-sub-field">
+                  <label for="req-remote-note">희망 통화·원격 시간 (선택)</label>
+                  <input id="req-remote-note" name="remote_note" type="text" placeholder="예: 평일 오후 2시 이후 / 언제든 가능" />
+                </div>
               </div>
             </div>
 
@@ -2921,10 +2931,13 @@
     (function () {
       const form = document.getElementById("license-request-form");
       const emailInput = document.getElementById("req-email");
+      const emailLabel = document.getElementById("req-email-label");
+      const emailHint = document.getElementById("req-email-hint");
       const machineInput = document.getElementById("req-machine");
       const remoteCheckbox = document.getElementById("req-remote");
       const remoteCard = document.getElementById("req-remote-card");
       const remoteDetail = document.getElementById("req-remote-detail");
+      const phoneInput = document.getElementById("req-phone");
       const remoteNoteInput = document.getElementById("req-remote-note");
       const submitBtn = document.getElementById("req-submit-btn");
       const submitLabel = document.getElementById("req-submit-label");
@@ -2936,6 +2949,16 @@
         const checked = Boolean(remoteCheckbox && remoteCheckbox.checked);
         if (remoteCard) remoteCard.classList.toggle("is-checked", checked);
         if (remoteDetail) remoteDetail.hidden = !checked;
+        if (emailInput) emailInput.required = !checked;
+        if (phoneInput) phoneInput.required = checked;
+        if (emailLabel) {
+          emailLabel.textContent = checked ? "이메일 주소 (선택 · 없으시면 비워두세요)" : "이메일 주소 (필수)";
+        }
+        if (emailHint) {
+          emailHint.textContent = checked
+            ? "이메일이 없으시면 아래 휴대폰 번호만 입력하셔도 신청됩니다."
+            : "7일 무료 체험 키를 이 이메일로 보내드립니다.";
+        }
       }
 
       if (remoteCheckbox) {
@@ -2949,19 +2972,21 @@
       }
 
       function buildPlainSummary() {
-        const email = emailInput.value.trim();
+        const email = emailInput.value.trim() || "(미입력)";
         const machine = machineInput.value.trim() || "(설치 전 미입력)";
         const wantRemote = Boolean(remoteCheckbox && remoteCheckbox.checked);
+        const phone = phoneInput ? phoneInput.value.trim() : "";
         const remoteNote = remoteNoteInput ? remoteNoteInput.value.trim() : "";
         const lines = [
           "[주식비서 7일 무료 체험 키 요청]",
-          "- 신청 구분: 무료 체험 (7일)",
+          "- 신청 구분: " + (wantRemote ? "무료 체험 (7일) + 원격지원" : "무료 체험 (7일)"),
           "- 받을 이메일: " + email,
           "- PC 고유번호: " + machine,
           "- 원격지원 신청: " + (wantRemote ? "신청함" : "신청 안 함")
         ];
         if (wantRemote) {
-          lines.push("- 원격지원 희망 시간/연락처: " + (remoteNote || "(미입력)"));
+          lines.push("- 연락받을 휴대폰 번호: " + (phone || "(미입력)"));
+          lines.push("- 희망 통화·원격 시간: " + (remoteNote || "(미입력)"));
         }
         return lines.join("\n");
       }
@@ -2986,21 +3011,51 @@
         const email = emailInput.value.trim();
         const machine = machineInput.value.trim() || "(설치 전 미입력)";
         const wantRemote = Boolean(remoteCheckbox && remoteCheckbox.checked);
+        const phone = phoneInput ? phoneInput.value.trim() : "";
+        const phoneDigits = phone.replace(/\D/g, "");
         const remoteNote = remoteNoteInput ? remoteNoteInput.value.trim() : "";
 
-        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          showStatus("err", "라이선스 키를 받으실 올바른 이메일 주소를 입력해 주세요.");
-          emailInput.focus();
-          return;
+        if (!wantRemote) {
+          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            showStatus("err", "라이선스 키를 받으실 올바른 이메일 주소를 입력해 주세요.");
+            emailInput.focus();
+            return;
+          }
+        } else {
+          if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            showStatus("err", "이메일 형식이 올바르지 않습니다. 이메일이 없으시면 비워두고 휴대폰 번호만 입력해 주세요.");
+            emailInput.focus();
+            return;
+          }
+          if (phoneDigits.length < 9 || phoneDigits.length > 11) {
+            showStatus("err", "원격지원 연락을 받으실 휴대폰 번호를 정확히 입력해 주세요. (예: 010-1234-5678)");
+            if (phoneInput) phoneInput.focus();
+            return;
+          }
         }
 
         submitBtn.disabled = true;
         if (submitLabel) submitLabel.textContent = "요청 전송 중...";
         statusBox.className = "form-status";
 
+        const contactTag = wantRemote ? (phone + (email ? " / " + email : "")) : email;
         const mailSubject = wantRemote
-          ? "[주식비서] 7일 체험 + 원격지원 요청 - " + email
+          ? "[주식비서] 원격지원 + 7일 체험 요청 - " + contactTag
           : "[주식비서] 7일 무료 체험 키 요청 - " + email;
+
+        const payload = {
+          _subject: mailSubject,
+          _template: "table",
+          신청_구분: wantRemote ? "무료 체험 (7일) + 원격지원" : "무료 체험 (7일)",
+          받을_이메일: email || "(미입력)",
+          PC_고유번호: machine,
+          원격지원_신청: wantRemote ? "신청함" : "신청 안 함",
+          연락받을_휴대폰번호: wantRemote ? phone : "-",
+          희망_통화_원격시간: wantRemote ? (remoteNote || "(미입력)") : "-"
+        };
+        if (email) {
+          payload._replyto = email;
+        }
 
         fetch("https://formsubmit.co/ajax/artinc5233@gmail.com", {
           method: "POST",
@@ -3008,16 +3063,7 @@
             "Content-Type": "application/json",
             "Accept": "application/json"
           },
-          body: JSON.stringify({
-            _subject: mailSubject,
-            _replyto: email,
-            _template: "table",
-            신청_구분: wantRemote ? "무료 체험 (7일) + 원격지원" : "무료 체험 (7일)",
-            받을_이메일: email,
-            PC_고유번호: machine,
-            원격지원_신청: wantRemote ? "신청함" : "신청 안 함",
-            원격지원_희망시간_연락처: wantRemote ? (remoteNote || "(미입력)") : "-"
-          })
+          body: JSON.stringify(payload)
         })
           .then(function (res) {
             if (!res.ok) throw new Error("status " + res.status);
@@ -3027,7 +3073,7 @@
             showStatus(
               "ok",
               wantRemote
-                ? "요청이 정상 접수되었습니다! 확인 후 입력하신 이메일(" + email + ")로 7일 무료 체험 번호와 원격지원 안내를 함께 보내드리겠습니다."
+                ? "요청이 정상 접수되었습니다! 남겨주신 번호(" + phone + ")로 연락드려 7일 무료 체험과 원격 설치를 도와드리겠습니다."
                 : "요청이 정상 접수되었습니다! 확인 후 입력하신 이메일(" + email + ")로 7일 무료 체험 번호(KIWOOM-...)를 보내드리겠습니다."
             );
             form.reset();
