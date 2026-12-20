@@ -2145,12 +2145,12 @@
         <div class="screen-tabs" role="tablist" aria-label="실제 화면 보기">
           <button type="button" class="screen-tab" role="tab" aria-selected="true" data-tab="connect">1. 계좌 연결</button>
           <button type="button" class="screen-tab" role="tab" aria-selected="false" data-tab="watchlist">2. 종목 검색</button>
-          <button type="button" class="screen-tab" role="tab" aria-selected="false" data-tab="scan">3. 인기·급등 스캔</button>
+          <button type="button" class="screen-tab" role="tab" aria-selected="false" data-tab="scan">3. 순위 스캔</button>
           <button type="button" class="screen-tab" role="tab" aria-selected="false" data-tab="reserved">4. 예약 매수</button>
           <button type="button" class="screen-tab" role="tab" aria-selected="false" data-tab="signals">5. 매수 신호</button>
           <button type="button" class="screen-tab" role="tab" aria-selected="false" data-tab="rules">6. 익절·손절</button>
           <button type="button" class="screen-tab" role="tab" aria-selected="false" data-tab="emergency">7. 비상정지</button>
-          <button type="button" class="screen-tab" role="tab" aria-selected="false" data-tab="report">8. 수익 차트</button>
+          <button type="button" class="screen-tab" role="tab" aria-selected="false" data-tab="report">8. 손익 기록</button>
         </div>
 
         <div class="screen-stage" id="screen-stage">
@@ -2512,6 +2512,11 @@
 
         <div class="license-form-card">
           <form id="license-request-form" novalidate>
+            <!-- 스팸 봇 차단용 숨김 필드 (사람에게는 보이지 않음) -->
+            <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+              <label for="req-website">웹사이트</label>
+              <input id="req-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
             <div class="form-field">
               <label for="req-email" id="req-email-label">이메일 주소 (필수)</label>
               <input id="req-email" name="email" type="email" required autocomplete="email" placeholder="예: hong@naver.com" />
@@ -2665,10 +2670,10 @@
         },
         scan: {
           img: "assets/market-scan.png",
-          alt: "키움·토스 공통 거래대금 상위 및 당일 급등주 원클릭 간편 스캔 화면",
-          caption: "영웅문 조건검색식이 없는 토스증권 사용자도 버튼 한 번으로 오늘 주도주를 스캔합니다.",
-          title: "오늘 인기·급등 종목 원클릭 간편 스캔",
-          desc: "코스피·코스닥 거래대금 상위 종목과 당일 급등주를 버튼 한 번으로 조회해 바로 자동매매 관심종목에 담을 수 있습니다.",
+          alt: "거래대금 상위 및 당일 등락률 상위 종목 원클릭 순위 스캔 화면",
+          caption: "영웅문 조건검색식이 없어도 버튼 한 번으로 당일 순위 종목을 조회합니다.",
+          title: "거래대금·등락률 상위 종목 원클릭 조회",
+          desc: "코스피·코스닥 거래대금 상위와 당일 등락률 상위 종목을 버튼 한 번으로 조회하고, 직접 검토한 뒤 관심종목에 담을 수 있습니다.",
           points: [
             "키움·토스 공통 지원 (영웅문 HTS 설치 불필요)",
             "현재가 · 등락률 · 거래대금을 한눈에 보고 1클릭 담기",
@@ -2728,14 +2733,14 @@
         },
         report: {
           img: "assets/profit-report.png",
-          alt: "주식비서 수익 내역 누적 손익 곡선 차트 및 상단 4개 핵심 요약 카드 화면",
-          caption: "누적 손익 곡선 차트와 일별·월별·조건식별 성과를 한눈에 확인합니다.",
-          title: "누적 손익 차트로 매일 수익 추이 확인",
-          desc: "오늘·이번 달·전체 누적 손익과 매매일수 평균을 요약 카드로 정리하고, 0원 기준선 위아래 수익 곡선을 직관적으로 그려줍니다.",
+          alt: "주식비서 손익 기록 화면 예시 (손익 수치는 가림)",
+          caption: "내 매매의 손익과 일별·월별·조건식별 기록을 정리해 보여줍니다. (예시 화면, 수치는 가림)",
+          title: "내 매매 손익을 자동으로 기록",
+          desc: "오늘·이번 달·전체 누적 손익과 매매일수를 요약 카드로 정리하고, 0원 기준선 위아래로 누적 손익 곡선을 그려 줍니다.",
           points: [
             "오늘 실현 손익 · 이번 달 · 전체 누적 · 매매일수 4개 핵심 요약 카드",
-            "0원 기준선 중심 수익(빨강)·손실(파랑) 구간 분리 누적 손익 곡선 차트",
-            "일별·월별·조건식별 승률 및 오늘 체결 상세 내역 자동 기록"
+            "0원 기준선 중심 이익(빨강)·손실(파랑) 구간 분리 누적 손익 곡선 차트",
+            "일별·월별·조건식별 매매 기록 및 오늘 체결 상세 내역 자동 기록"
           ],
           subImages: []
         }
@@ -2927,7 +2932,7 @@
         });
     })();
 
-    // 이메일 라이선스 키 요청 폼 처리 (FormSubmit AJAX 전송 + 복사/메일 폴백)
+    // 이메일 라이선스 키 요청 폼 처리 (자체 Cloudflare Worker 전송 + 복사/메일 폴백)
     (function () {
       const form = document.getElementById("license-request-form");
       const emailInput = document.getElementById("req-email");
@@ -2939,6 +2944,7 @@
       const remoteDetail = document.getElementById("req-remote-detail");
       const phoneInput = document.getElementById("req-phone");
       const remoteNoteInput = document.getElementById("req-remote-note");
+      const honeypotInput = document.getElementById("req-website");
       const submitBtn = document.getElementById("req-submit-btn");
       const submitLabel = document.getElementById("req-submit-label");
       const copyBtn = document.getElementById("req-copy-btn");
@@ -3043,21 +3049,17 @@
           ? "[주식비서] 원격지원 + 7일 체험 요청 - " + contactTag
           : "[주식비서] 7일 무료 체험 키 요청 - " + email;
 
+        // 신청은 자체 Cloudflare Worker(jusikbiseo-apply)가 받아 운영자 메일로 전달한다
         const payload = {
-          _subject: mailSubject,
-          _template: "table",
-          신청_구분: wantRemote ? "무료 체험 (7일) + 원격지원" : "무료 체험 (7일)",
-          받을_이메일: email || "(미입력)",
-          PC_고유번호: machine,
-          원격지원_신청: wantRemote ? "신청함" : "신청 안 함",
-          연락받을_휴대폰번호: wantRemote ? phone : "-",
-          희망_통화_원격시간: wantRemote ? (remoteNote || "(미입력)") : "-"
+          email: email,
+          machine_id: machineInput.value.trim(),
+          remote_support: wantRemote,
+          phone: wantRemote ? phone : "",
+          remote_note: wantRemote ? remoteNote : "",
+          website: honeypotInput ? honeypotInput.value : ""
         };
-        if (email) {
-          payload._replyto = email;
-        }
 
-        fetch("https://formsubmit.co/ajax/artinc5233@gmail.com", {
+        fetch("https://jusikbiseo-apply.yongjin.cc/", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -3066,14 +3068,13 @@
           body: JSON.stringify(payload)
         })
           .then(function (res) {
-            if (!res.ok) throw new Error("status " + res.status);
-            return res.json();
-          })
-          .then(function (data) {
-            // FormSubmit은 미활성화·차단 시에도 HTTP 200 + success:"false"를 반환하므로 본문까지 확인
-            if (!data || String(data.success) !== "true") {
-              throw new Error((data && data.message) || "formsubmit_not_success");
-            }
+            return res.json().catch(function () {
+              return null;
+            }).then(function (data) {
+              if (!res.ok || !data || data.success !== true) {
+                throw new Error((data && data.message) || "status " + res.status);
+              }
+            });
           })
           .then(function () {
             showStatus(

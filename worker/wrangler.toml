@@ -1,0 +1,23 @@
+# 주식비서 랜딩 7일 체험·원격지원 신청 수신 Worker
+# 배포: worker 폴더에서 `npx wrangler deploy`
+name = "jusikbiseo-apply"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+# yongjin.cc 와일드카드 레코드보다 우선하는 전용 커스텀 도메인
+routes = [
+  { pattern = "jusikbiseo-apply.yongjin.cc", custom_domain = true }
+]
+
+# Cloudflare Email Routing으로 인증된 주소로만 발송 가능
+[[send_email]]
+name = "MAILER"
+destination_address = "artinc5233@gmail.com"
+
+[vars]
+# 신청을 허용할 랜딩 출처(쉼표 구분)
+ALLOWED_ORIGINS = "https://yongjin-jo.github.io"
+# Email Routing이 켜진 도메인의 발신 주소
+MAIL_FROM = "noreply@yongjin.cc"
+MAIL_TO = "artinc5233@gmail.com"
