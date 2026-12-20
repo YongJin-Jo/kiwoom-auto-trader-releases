@@ -29,6 +29,15 @@ export default {
       return json({ success: false, message: "origin_not_allowed" }, 403, cors);
     }
 
+    // Origin 헤더는 위조할 수 있으므로 IP별 속도 제한으로 메일 폭탄을 막는다
+    if (env.APPLY_LIMITER) {
+      const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+      const { success } = await env.APPLY_LIMITER.limit({ key: ip });
+      if (!success) {
+        return json({ success: false, message: "too_many_requests" }, 429, cors);
+      }
+    }
+
     const raw = await request.text();
     if (raw.length > MAX_BODY_BYTES) {
       return json({ success: false, message: "payload_too_large" }, 413, cors);

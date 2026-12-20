@@ -15,6 +15,12 @@ routes = [
 name = "MAILER"
 destination_address = "artinc5233@gmail.com"
 
+# 같은 IP의 반복 신청(메일 폭탄)을 막는 속도 제한: 60초에 3건
+[[ratelimits]]
+name = "APPLY_LIMITER"
+namespace_id = "1001"
+simple = { limit = 3, period = 60 }
+
 [vars]
 # 신청을 허용할 랜딩 출처(쉼표 구분)
 ALLOWED_ORIGINS = "https://yongjin-jo.github.io"
