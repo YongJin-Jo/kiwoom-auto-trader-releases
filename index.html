@@ -3069,6 +3069,12 @@
             if (!res.ok) throw new Error("status " + res.status);
             return res.json();
           })
+          .then(function (data) {
+            // FormSubmit은 미활성화·차단 시에도 HTTP 200 + success:"false"를 반환하므로 본문까지 확인
+            if (!data || String(data.success) !== "true") {
+              throw new Error((data && data.message) || "formsubmit_not_success");
+            }
+          })
           .then(function () {
             showStatus(
               "ok",
