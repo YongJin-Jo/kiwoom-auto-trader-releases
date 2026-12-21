@@ -40,10 +40,10 @@
       "name": "주식비서",
       "operatingSystem": "Windows 10, Windows 11, macOS",
       "applicationCategory": "FinanceApplication",
-      "softwareVersion": "0.1.40",
+      "softwareVersion": "0.1.41",
       "inLanguage": "ko",
       "url": "https://yongjin-jo.github.io/kiwoom-auto-trader-releases/",
-      "downloadUrl": "https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.40/JusikBiseo-Setup-v0.1.40.exe",
+      "downloadUrl": "https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.41/JusikBiseo-Setup-v0.1.41.exe",
       "screenshot": "https://yongjin-jo.github.io/kiwoom-auto-trader-releases/assets/main-dashboard.png",
       "description": "키움·토스 다중 계좌 동시 병렬 자동매매, 매수 전 AI 주식 위험 감지(악재 차단), 예약 매수, 익절·손절, 텔레그램 알림을 지원하는 Windows · macOS 데스크톱 자동매매 프로그램."
     }
@@ -323,6 +323,41 @@
     .btn-secondary:hover {
       border-color: var(--navy);
       background: var(--surface);
+    }
+
+    .btn-kakao {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #fee500;
+      color: #191919;
+      border: 1px solid #e0c800;
+      border-radius: 8px;
+      padding: 13px 20px;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 140ms ease, transform 140ms ease;
+    }
+
+    .btn-kakao:hover {
+      background: #f5dc00;
+      transform: translateY(-1px);
+    }
+
+    .kakao-card-btn {
+      width: 100%;
+      padding: 16px 22px;
+      font-size: 18px;
+      border-radius: 12px;
+    }
+
+    .kakao-card-note {
+      margin: 14px 0 0;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #475569;
     }
 
     .btn-sm {
@@ -1956,11 +1991,11 @@
           <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
           <span>설명서 PDF</span>
         </a>
-        <a class="btn-primary btn-sm js-win-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.40/JusikBiseo-Setup-v0.1.40.exe">
+        <a class="btn-primary btn-sm js-win-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.41/JusikBiseo-Setup-v0.1.41.exe">
           <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3V5.5zm8.5-1.2L21 3v8.5h-9.5V4.3zM3 12.5h7.5v7.1L3 18.5v-6zm8.5 0H21V21l-9.5-1.3v-7.2z"/></svg>
           <span>Windows<span class="nav-btn-suffix"> 받기</span></span>
         </a>
-        <a class="btn-mac btn-sm js-mac-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.40/macos-jusikbiseo-arm64.zip">
+        <a class="btn-mac btn-sm js-mac-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.41/macos-jusikbiseo-arm64.zip">
           <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.85-1.01 2.96 1.08.08 2.16-.54 2.83-1.34z"/></svg>
           <span>macOS<span class="nav-btn-suffix"> 받기</span></span>
         </a>
@@ -1976,7 +2011,7 @@
             <span class="hero-free-pill">모의투자 무료 이용 가능</span>
             <span>Windows · macOS</span>
             <span>·</span>
-            <span class="js-version-text">최신 버전 v0.1.40</span>
+            <span class="js-version-text">최신 버전 v0.1.41</span>
           </div>
           <h1>여러 증권사 계좌 자동매매를<br/>한 화면에, 주식비서</h1>
           <p class="hero-lead">
@@ -1987,17 +2022,17 @@
             <span class="sub">실전 계좌로 전환할 때만 사용권 등록 (실전 7일 무료 체험 지원)</span>
           </div>
           <div class="hero-cta">
-            <a class="btn-primary js-win-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.40/JusikBiseo-Setup-v0.1.40.exe">
+            <a class="btn-primary js-win-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.41/JusikBiseo-Setup-v0.1.41.exe">
               <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3V5.5zm8.5-1.2L21 3v8.5h-9.5V4.3zM3 12.5h7.5v7.1L3 18.5v-6zm8.5 0H21V21l-9.5-1.3v-7.2z"/></svg>
               <span>Windows 다운로드</span>
             </a>
-            <a class="btn-mac js-mac-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.40/macos-jusikbiseo-arm64.zip">
+            <a class="btn-mac js-mac-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.41/macos-jusikbiseo-arm64.zip">
               <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.85-1.01 2.96 1.08.08 2.16-.54 2.83-1.34z"/></svg>
               <span>macOS 다운로드</span>
             </a>
-            <a class="btn-secondary" href="#license-request">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-              <span>무료 체험 · 원격지원 상담하기</span>
+            <a class="btn-kakao" href="https://open.kakao.com/o/s8t5Kt2i" target="_blank" rel="noopener">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.477 3 2 6.463 2 10.737c0 2.75 1.815 5.163 4.544 6.53-.148.55-.952 3.541-.985 3.78-.041.295.108.291.227.212.094-.063 3.702-2.49 4.307-2.9.615.087 1.25.134 1.907.134 5.523 0 10-3.463 10-7.756C22 6.463 17.523 3 12 3z"/></svg>
+              <span>카카오톡 1:1 문의</span>
             </a>
           </div>
           <div class="hero-sublinks">
@@ -2499,68 +2534,30 @@
       <div class="wrap license-request-grid">
         <div>
         <div class="section-head" style="margin-bottom: 18px;">
-          <h2>실전 계좌 7일 무료 체험 · 사용권 요청</h2>
-          <p><strong>키움·한국투자 모의투자는 사용권 없이 지금 바로 무료</strong>로 이용하실 수 있습니다. 키움 실전·한국투자 실전·토스증권 계좌를 쓰시려면 이메일로 <strong>7일 무료 체험 키</strong>를 신청해 보세요.</p>
+          <h2>실전 계좌 7일 무료 체험 · 원격 설치 문의</h2>
+          <p><strong>키움·한국투자 모의투자는 사용권 없이 지금 바로 무료</strong>로 이용하실 수 있습니다. 키움 실전·한국투자 실전·토스증권 계좌를 쓰시려면 카카오톡 1:1 오픈채팅으로 편하게 <strong>7일 무료 체험</strong>을 요청해 보세요.</p>
         </div>
         <ul class="license-guide-list">
-          <li>1. 키움 모의투자만 쓰실 경우 아래 신청 없이 바로 다운로드·실행하시면 됩니다.</li>
-          <li>2. 키움 실전 · 한국투자 실전 · 토스증권 계좌 연동 시 이메일을 남기면 7일 체험 키를 보내드립니다.</li>
-          <li>3. 앱 설치 후 확인되는 PC 고유번호를 함께 적으면 즉시 적용할 수 있습니다.</li>
-          <li>4. API 키 발급이 어렵거나 처음이라 막막하신 분은 <strong>원격지원 체크 후 휴대폰 번호만</strong> 남겨주시면 원격으로 약 15분 내외에 설치·API 연결·기본 사용법을 함께 안내해 드립니다. (선택 사항 · API 키와 비밀번호는 본인 직접 입력, 종목·수식·매매 조건 설정은 대신하지 않습니다.)</li>
+          <li>1. 키움·한국투자 모의투자만 쓰실 경우 별도 신청 없이 바로 다운로드·실행하시면 됩니다.</li>
+          <li>2. 실전 계좌(키움·한국투자·토스) 연동 시 카톡으로 편하게 7일 체험 키를 받아보실 수 있습니다.</li>
+          <li>3. 앱 설치 후 확인되는 PC 고유번호를 함께 보내주시면 바로 적용해 드립니다.</li>
+          <li>4. API 키 발급이나 설치가 막막하신 분은 카톡으로 <strong>"설치 도와주세요"</strong>라고만 남겨주시면 약 15분 내외로 원격 안내해 드립니다. (선택 사항 · API 키와 비밀번호는 본인 직접 입력, 종목·수식·매매 조건 설정은 대신하지 않습니다.)</li>
         </ul>
         </div>
 
-        <div class="license-form-card">
-          <form id="license-request-form" novalidate>
-            <!-- 스팸 봇 차단용 숨김 필드 (사람에게는 보이지 않음) -->
-            <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
-              <label for="req-website">웹사이트</label>
-              <input id="req-website" name="website" type="text" tabindex="-1" autocomplete="off" />
-            </div>
-            <div class="form-field">
-              <label for="req-email" id="req-email-label">이메일 주소 (필수)</label>
-              <input id="req-email" name="email" type="email" required autocomplete="email" placeholder="예: hong@naver.com" />
-              <p class="form-hint" id="req-email-hint">7일 무료 체험 키를 이 이메일로 보내드립니다.</p>
-            </div>
-
-            <div class="form-field">
-              <label for="req-machine">PC 고유번호 (선택)</label>
-              <input id="req-machine" name="machine_id" type="text" placeholder="설치 전이면 비워두세요" />
-            </div>
-
-            <div class="form-checkbox-card" id="req-remote-card">
-              <label class="form-checkbox-label" for="req-remote">
-                <input id="req-remote" name="remote_support" type="checkbox" />
-                <span>
-                  <span class="form-checkbox-title">원격 설치·API 연결 안내 함께 신청 (선택)</span>
-                  <span class="form-checkbox-desc">약 15분 내외 설치·API 연결·기본 사용법을 안내해 드립니다. (API 키·비밀번호는 본인 직접 입력, 종목·수식·매매 조건 설정은 제외)</span>
-                </span>
-              </label>
-              <div class="remote-detail-field" id="req-remote-detail" hidden>
-                <div class="remote-sub-field">
-                  <label for="req-phone">연락받을 휴대폰 번호 (필수)</label>
-                  <input id="req-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="예: 010-1234-5678" />
-                </div>
-                <div class="remote-sub-field">
-                  <label for="req-remote-note">희망 통화·원격 시간 (선택)</label>
-                  <input id="req-remote-note" name="remote_note" type="text" placeholder="예: 평일 오후 2시 이후 / 언제든 가능" />
-                </div>
-              </div>
-            </div>
-
-            <div class="form-actions">
-              <button type="submit" id="req-submit-btn" class="btn-primary">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-                <span id="req-submit-label">7일 무료 체험 키 요청하기</span>
-              </button>
-              <button type="button" id="req-copy-btn" class="btn-secondary">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                <span>요청 내용 복사</span>
-              </button>
-            </div>
-
-            <div id="req-status" class="form-status" role="status" aria-live="polite"></div>
-          </form>
+        <div class="license-form-card" style="display:flex;flex-direction:column;justify-content:center;">
+          <h3 style="margin:0 0 10px;font-size:21px;color:#0f172a;">복잡한 신청서 없이 카톡으로 바로</h3>
+          <p style="margin:0 0 20px;font-size:15px;line-height:1.65;color:#334155;">
+            이메일을 따로 쓰실 필요 없습니다. 아래 노란 버튼을 누르면 <strong>주식비서 1:1 오픈채팅</strong>으로 바로 연결됩니다.
+          </p>
+          <a class="btn-kakao kakao-card-btn" href="https://open.kakao.com/o/s8t5Kt2i" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.477 3 2 6.463 2 10.737c0 2.75 1.815 5.163 4.544 6.53-.148.55-.952 3.541-.985 3.78-.041.295.108.291.227.212.094-.063 3.702-2.49 4.307-2.9.615.087 1.25.134 1.907.134 5.523 0 10-3.463 10-7.756C22 6.463 17.523 3 12 3z"/></svg>
+            <span>카카오톡 1:1 문의하기</span>
+          </a>
+          <p class="kakao-card-note">
+            • 사용 중인 PC(윈도우 / 맥)와 증권사를 함께 남겨주시면 더 빠르게 안내해 드립니다.<br/>
+            • 종목 추천, 투자 자문, 매매 조건 대리 설정은 진행하지 않습니다.
+          </p>
         </div>
       </div>
     </section>
@@ -2573,11 +2570,11 @@
         </div>
         <div class="download-band-actions">
           <div class="hero-cta" style="margin-bottom: 0;">
-            <a class="btn-white js-win-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.40/JusikBiseo-Setup-v0.1.40.exe">
+            <a class="btn-white js-win-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.41/JusikBiseo-Setup-v0.1.41.exe">
               <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3V5.5zm8.5-1.2L21 3v8.5h-9.5V4.3zM3 12.5h7.5v7.1L3 18.5v-6zm8.5 0H21V21l-9.5-1.3v-7.2z"/></svg>
               <span>Windows 다운로드</span>
             </a>
-            <a class="btn-white js-mac-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.40/macos-jusikbiseo-arm64.zip">
+            <a class="btn-white js-mac-download-link" href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases/download/v0.1.41/macos-jusikbiseo-arm64.zip">
               <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.85-1.01 2.96 1.08.08 2.16-.54 2.83-1.34z"/></svg>
               <span>macOS 다운로드</span>
             </a>
@@ -2609,6 +2606,7 @@
       </p>
       <div class="footer-meta">
         <span>주식비서 공식 배포 페이지</span>
+        <a href="mailto:artinc5233@gmail.com">제휴·공식 문의: artinc5233@gmail.com</a>
         <a href="https://github.com/YongJin-Jo/kiwoom-auto-trader-releases/releases" target="_blank" rel="noopener">
           이전 버전 보기
         </a>
@@ -2928,7 +2926,7 @@
           }
         })
         .catch(function () {
-          // 오프라인 또는 API 제한 시 HTML에 내장된 v0.1.40 기본 링크 유지
+          // 오프라인 또는 API 제한 시 HTML에 내장된 v0.1.41 기본 링크 유지
         });
     })();
 
