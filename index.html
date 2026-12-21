@@ -481,13 +481,15 @@
 
     .hero .hero-cta .btn-primary,
     .hero .hero-cta .btn-mac,
-    .hero .hero-cta .btn-secondary {
+    .hero .hero-cta .btn-secondary,
+    .hero .hero-cta .btn-kakao {
       width: 100%;
       padding: 13px 16px;
       white-space: nowrap;
     }
 
-    .hero .hero-cta .btn-secondary {
+    .hero .hero-cta .btn-secondary,
+    .hero .hero-cta .btn-kakao {
       grid-column: 1 / -1;
     }
 
@@ -1449,7 +1451,7 @@
       display: grid;
       grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
       gap: 40px;
-      align-items: center;
+      align-items: flex-start;
     }
 
     .license-guide-list {
