@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://yongjin-jo.github.io/kiwoom-auto-trader-releases/sitemap.xml
+Disallow: /assets/
